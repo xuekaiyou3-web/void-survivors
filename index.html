@@ -3,14 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>VOID SURVIVORS · V11</title>
+<title>VOID SURVIVORS · V14</title>
 <style>
 :root{color-scheme:dark;--cyan:#68f5ff;--pink:#ff4eaa;--bg:#050712}*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--bg);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#eaf8ff;touch-action:none}canvas#game{position:absolute;inset:0;width:100%;height:100%;display:block}button{font:inherit;color:inherit;border:1px solid #67efff77;background:#0a1830ed;border-radius:10px;padding:10px 16px;cursor:pointer;box-shadow:0 0 18px #28dfff22;transition:background .15s,transform .15s,border-color .15s}button:hover{border-color:var(--cyan);background:#102949}button:focus-visible{outline:2px solid #fff;outline-offset:3px}#hud{position:absolute;inset:0;pointer-events:none;display:none;z-index:2}.topbar{position:absolute;top:14px;left:16px;right:16px;display:flex;align-items:flex-start;gap:14px}.meters{width:min(350px,40vw);display:grid;gap:7px}.meter{height:15px;border:1px solid #8befff77;background:#08111ddd;border-radius:20px;overflow:hidden;position:relative;box-shadow:0 0 14px #20d8ff22}.fill{height:100%;width:100%;background:linear-gradient(90deg,#ff3e7b,#ff9b62)}#xpFill{background:linear-gradient(90deg,#39d8ff,#b1fbff)}.meter label{position:absolute;inset:0;text-align:center;font-size:10px;line-height:13px;text-shadow:0 1px 3px #000;letter-spacing:.04em}.stats{font-size:13px;line-height:1.6;color:#d2faff;text-shadow:0 2px 5px #000;white-space:nowrap}.stats b{color:#fff}#goldText{color:#ffd878}.rightHud{margin-left:auto;display:flex;gap:8px;pointer-events:auto}.rightHud button{padding:7px 10px;font-size:12px}.bossbar{position:absolute;top:74px;left:50%;transform:translateX(-50%);width:min(480px,70vw);display:none}.bossbar .meter{height:19px;border-color:#ff63a9aa}.bossbar .fill{background:linear-gradient(90deg,#bb165c,#ff56a5)}.bossbar label{font-size:11px;line-height:17px}.loadout{position:absolute;bottom:16px;left:16px;max-width:min(900px,78vw);display:flex;gap:6px;flex-wrap:wrap}.chip{font-size:11px;border:1px solid #8cefff55;background:#081321e6;border-radius:8px;padding:5px 8px;color:#bcf8ff;text-shadow:0 0 8px #56deff}.chip.passive{border-color:#d783ff66;color:#e5c1ff}.chip.evolved{border-color:#ffe17cb0;color:#fff0ad;background:linear-gradient(110deg,#372342ed,#172642ed);box-shadow:0 0 13px #ffe17c22}.overlay{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:#030611cf;backdrop-filter:blur(7px);padding:18px;z-index:10;overflow:auto}.panel{width:min(790px,96vw);padding:clamp(20px,4vw,38px);border:1px solid #5cecff88;border-radius:20px;background:linear-gradient(145deg,#0b1832f7,#080b1bf7);box-shadow:0 0 55px #13dfff22;text-align:center;max-height:94dvh;overflow:auto}.title{font-size:clamp(40px,8vw,75px);font-weight:900;letter-spacing:.12em;line-height:1;margin:0;color:#e6fcff;text-shadow:0 0 12px #44efff,0 0 45px #1599ff88}.subtitle{color:#7deeff;letter-spacing:.2em;margin:12px 0 19px;font-size:12px}.copy{max-width:650px;margin:0 auto 16px;color:#bfd0e4;line-height:1.8;font-size:14px}.primary{font-weight:800;letter-spacing:.12em;padding:13px 30px;color:#04121e;background:linear-gradient(100deg,#64eeff,#a7ffdf);border:0}.primary:hover{background:#c2fff0;transform:translateY(-1px)}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:23px}.choice{min-height:190px;text-align:left;padding:17px;border-radius:12px;background:linear-gradient(150deg,#10213bef,#0a1124);border:1px solid #5aeaff77}.choice.evolution{border-color:#ffdb83;background:linear-gradient(145deg,#382246,#142238);box-shadow:0 0 25px #ffb65b24}.choice .icon{display:block;font-size:29px;margin-bottom:12px}.choice strong{display:block;color:#e7fbff;margin-bottom:8px}.choice small{color:#aec8d8;line-height:1.6;display:block}.choice em{display:block;margin-top:12px;color:#75eaff;font-style:normal;font-size:11px}.choice.evolution em{color:#ffe293}.endStats{display:flex;justify-content:center;gap:20px;flex-wrap:wrap;margin:24px 0;color:#9cb9cc;font-size:12px}.endStats strong{display:block;color:#fff;font-size:23px;margin-top:4px}.mobileHint{display:none;color:#7193a8;font-size:12px;margin-top:15px}.mutedNote{font-size:11px;color:#7899ae;margin-top:13px;line-height:1.7}.guide{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:16px auto 22px;font-size:10px;color:#b6cae0}.guide span{border:1px solid #a389ff33;padding:6px 4px;border-radius:6px;background:#17213966}#toast{position:absolute;top:34%;left:50%;transform:translate(-50%,-50%);font-size:14px;font-weight:700;text-align:center;max-width:90vw;color:#ffe8a0;text-shadow:0 0 15px #ffae34;opacity:0;pointer-events:none;transition:opacity .15s;z-index:5}#banner{position:absolute;top:23%;left:50%;width:max-content;max-width:92vw;transform:translate(-50%,-40%);text-align:center;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:4;padding:14px 28px;border-top:1px solid currentColor;border-bottom:1px solid currentColor;background:linear-gradient(90deg,transparent,#07101fe8 20%,#07101fe8 80%,transparent)}#banner.show{opacity:1;transform:translate(-50%,-50%)}#banner strong{font-size:clamp(22px,4vw,36px);letter-spacing:.14em;text-shadow:0 0 20px currentColor}#banner small{display:block;font-size:11px;color:#d0dfef;margin-top:7px;letter-spacing:.13em}#comboHud{position:absolute;top:119px;right:20px;text-align:right;font-size:11px;color:#91a8bd;opacity:0;transition:opacity .2s}#comboHud b{font-size:30px;color:#fff2a8;font-style:italic;text-shadow:0 0 18px #ffb452;margin-right:5px}#comboTrack{height:3px;background:#293244;margin-top:4px;overflow:hidden}#comboFill{height:100%;background:#ffe185;width:100%}#danger{position:absolute;inset:0;box-shadow:inset 0 0 100px 25px #ff174c99;border:2px solid #ff315b99;pointer-events:none;opacity:0;z-index:1}.joystick{position:absolute;left:22px;bottom:22px;width:128px;height:128px;border:1px solid #8df4ff55;border-radius:50%;background:#08182a88;display:none;pointer-events:auto;touch-action:none}.stick{position:absolute;width:48px;height:48px;left:39px;top:39px;border-radius:50%;background:#6ff3ff66;border:1px solid #aaffff99;box-shadow:0 0 20px #30dfff55}
 @media(max-width:650px){.topbar{top:9px;left:9px;right:9px;gap:7px}.meters{width:38vw}.stats{font-size:10px}.rightHud{gap:4px}.rightHud button{padding:6px;font-size:10px}.bossbar{top:72px;width:78vw}.loadout{bottom:160px;left:9px;max-width:calc(100vw - 18px);gap:4px}.chip{font-size:9px;padding:4px 5px}.cards{grid-template-columns:1fr;gap:8px;margin-top:15px}.choice{min-height:0;padding:11px;display:grid;grid-template-columns:34px 1fr;column-gap:9px}.choice .icon{margin:0;grid-row:span 3;font-size:26px}.choice strong{margin-bottom:4px;font-size:14px}.choice small{font-size:11px}.choice em{margin-top:5px;font-size:10px}.mobileHint{display:block}.panel{padding:21px 15px}.copy{font-size:12px}.guide{grid-template-columns:repeat(2,1fr);font-size:9px;margin:12px 0 17px}.joystick{display:block}#comboHud{top:111px;right:12px}#comboHud b{font-size:24px}#banner{padding:12px 17px}.endStats{gap:17px}.subtitle{margin-bottom:14px}}@media(max-height:600px){.title{font-size:40px}.panel{padding:17px}.guide{margin:10px 0}.copy{margin-bottom:8px}.subtitle{margin:8px 0 12px}.loadout{max-width:72vw}.choice{min-height:140px}.mobileHint{margin-top:8px}.endStats{margin:15px 0}}
 .menuActions{display:flex;justify-content:center;flex-wrap:wrap;gap:9px;margin:15px 0}.characterCards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:16px 0}.character{min-width:0;padding:12px 9px;text-align:left;box-shadow:none;overflow-wrap:anywhere}.character b,.character small{display:block}.character small{font-size:11px;line-height:1.7;color:#a8c8d8;margin-top:4px}.character.selected{border-color:#a7ffdf;background:#163a45;box-shadow:0 0 16px #65ffd833}
 .startWeaponPicker{display:grid;gap:7px;min-width:0;margin:12px 0 16px;text-align:left}.startWeaponPicker label{font-size:13px;font-weight:700;color:#d7fff3}.startWeaponPicker select{width:100%;min-width:0;max-width:100%;font:inherit;color:#eaf8ff;background:#091a2e;border:1px solid #67efff88;border-radius:10px;padding:10px;touch-action:manipulation}.startWeaponPicker select:focus-visible{outline:2px solid #fff;outline-offset:3px}.startWeaponPicker small{font-size:11px;line-height:1.7;color:#a8c8d8;overflow-wrap:anywhere}.metaRows{display:grid;gap:10px;text-align:left;margin:20px 0}.metaRow{padding:13px;border:1px solid #74dfff33;border-radius:10px;background:#091628}.metaRow label{display:flex;align-items:center;justify-content:space-between;gap:12px}.metaRow input[type=range]{width:58%;accent-color:#68f5ff}.metaRow input[type=checkbox]{width:20px;height:20px;accent-color:#68f5ff}.metaRow small{display:block;color:#9bb9ce;font-size:12px;line-height:1.7;margin-top:5px}.metaRow.earned{border-color:#ffe18b88;background:#302a24}.growthRow{display:flex;align-items:center;justify-content:space-between;gap:12px}.growthRow button{white-space:nowrap}button:disabled{opacity:.4;cursor:default;transform:none}.endDetails{margin:18px 0;color:#b6ccdf;line-height:1.9;font-size:13px;overflow-wrap:anywhere}.endDetails strong{color:#ffe297}#metaScreen{z-index:20}#achievementToasts{position:fixed;top:83px;right:16px;max-width:min(360px,92vw);padding:13px 17px;background:#142337f5;border:1px solid #ffe19b;border-radius:12px;box-shadow:0 0 25px #ffdb762b;z-index:40;pointer-events:none;display:none;color:#ffe9a5;font-size:13px}#achievementToasts small{display:block;color:#c3d9e8;margin-top:5px;line-height:1.6}.panel{touch-action:pan-y}@media(max-width:650px){.characterCards{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.character{padding:9px 7px}.character b{font-size:12px}.character small{font-size:10px}.menuActions button{padding:8px 10px;font-size:12px}.growthRow{flex-wrap:wrap}#achievementToasts{top:86px;right:10px}}
 #joystick{left:0;top:0;bottom:auto;display:none;pointer-events:none;z-index:3;transform:translate(-50%,-50%)}#joystick.active{display:block}canvas#game{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}html,body{overscroll-behavior:none}@media(pointer:coarse){.rightHud button{min-width:48px;min-height:48px;padding:10px 12px;font-size:12px;touch-action:manipulation}.mobileHint{display:block}}
-#eventGoal{position:absolute;top:105px;left:16px;max-width:min(350px,calc(100vw - 135px));padding:7px 10px;border:1px solid #79dfff66;border-radius:9px;background:#071427e8;font-size:11px;line-height:1.6;text-shadow:0 1px 4px #000}#eventGoal:empty{display:none}@media(max-width:650px){#eventGoal{top:102px;left:9px;padding:6px 8px;font-size:10px}}
+#weatherHud{position:absolute;top:78px;left:16px;max-width:min(350px,75vw);padding:6px 9px;border:1px solid #8cefff55;border-radius:8px;background:#071427e8;color:#c9faff;font-size:11px;text-shadow:0 1px 4px #000}#weatherHud:empty{display:none}#eventGoal{position:absolute;top:105px;left:16px;max-width:min(350px,calc(100vw - 135px));padding:7px 10px;border:1px solid #79dfff66;border-radius:9px;background:#071427e8;font-size:11px;line-height:1.6;text-shadow:0 1px 4px #000}#eventGoal:empty{display:none}@media(max-width:650px){#eventGoal{top:102px;left:9px;padding:6px 8px;font-size:10px}}
 .achievementRows{max-height:min(56dvh,580px);overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable;padding:2px 5px 2px 0;overflow-wrap:anywhere}.achievementRows .metaRow{min-width:0}.shareActions{gap:10px}.shareActions button,.shareActions a{min-height:44px;touch-action:manipulation}.shareActions a{display:inline-flex;align-items:center;justify-content:center;color:#eaf8ff;text-decoration:none;font:inherit;border:1px solid #67efff77;background:#0a1830ed;border-radius:10px;padding:10px 16px}.shareActions a:hover{border-color:var(--cyan);background:#102949}.shareActions a:focus-visible{outline:2px solid #fff;outline-offset:3px}#sharePreview{max-width:100%;margin:14px 0}#shareImage{display:block;width:min(100%,360px);max-width:100%;height:auto;margin:12px auto;border:1px solid #68f5ff66;border-radius:12px}#shareText{width:100%;max-width:100%;min-height:190px;padding:12px;border:1px solid #68f5ff77;border-radius:10px;background:#071427;color:#eaf8ff;font:13px/1.7 system-ui,sans-serif;resize:vertical;touch-action:pan-y;user-select:text;-webkit-user-select:text}#shareStatus{min-height:1.7em;overflow-wrap:anywhere}#sharePreview[hidden],#shareText[hidden]{display:none}
 .codexProgress{display:block;width:100%;height:12px;accent-color:#a7ffdf}.codexSummary{display:flex;justify-content:center;flex-wrap:wrap;gap:6px;margin:12px 0}.codexRows{max-height:min(52dvh,540px);overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-gutter:stable;padding:2px 5px 2px 0;touch-action:pan-y;-webkit-overflow-scrolling:touch;text-align:left}.codexRows:focus-visible{outline:2px solid #68f5ff;outline-offset:2px}.codexSection{min-width:0}.codexSection+.codexSection{margin-top:20px}.codexSection h3{margin:10px 0;color:#c9faff;font-size:15px;overflow-wrap:anywhere}.codexGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.codexCard{min-width:0;overflow-wrap:anywhere}.codexCard b{display:block;font-size:14px}.codexCard small{font-size:11px}.runCodex{margin:12px 0;padding:13px;border:1px solid #a7ffdf66;border-radius:10px;background:#10332e55}.runCodex .chip{display:inline-block;max-width:100%;margin:4px 2px;white-space:normal;overflow-wrap:anywhere}@media(max-width:650px){.codexGrid{grid-template-columns:minmax(0,1fr)}}
 </style>
@@ -27,6 +27,8 @@
   <div class="stats">等级 <b id="levelText">1</b>　<span id="timeText">00:00</span><br>击杀 <b id="killsText">0</b>　金币 <b id="goldText">0</b></div>
   <div class="rightHud"><button id="pauseBtn">Ⅱ 暂停</button><button id="muteBtn">♫ 音效</button></div>
  </div>
+ <div id="curseHud" class="chip curseHud">诅咒契约：无</div>
+ <div id='weatherHud' aria-live='polite'></div>
  <div id="bossbar" class="bossbar"><div class="meter"><div class="fill" id="bossFill"></div><label id="bossLabel">VOID TITAN</label></div></div>
  <div id="comboHud"><div><b id="comboText">0</b>连杀</div><div id="comboTrack"><div id="comboFill"></div></div></div>
  <div id="loadout" class="loadout"></div>
@@ -38,8 +40,8 @@
 <div id="titleScreen" class="overlay" style="display:flex">
  <div class="panel">
   <h1 class="title">VOID<br>SURVIVORS</h1>
-  <div class="subtitle">V11 · VOID CODEX</div>
-  <p class="copy">五位角色各具特色，先选角色，再从八种武器中任选起始装备；切换角色会重置为其默认武器，选择自动保存。移动、闪避、收集能量，武器自动攻击，单局最多携带六种。武器最高 5 级，搭配对应被动后可进化。<br>存活 15 分钟，或击败第 10 分钟降临的虚空泰坦。精英每 2 分 30 秒出现，击败后拾取宝箱三选一。<br>3 分 30 秒后留意自爆虚空体的引信光圈。星辉泉回复生命并减缓敌人；虚空裂隙会持续伤害双方，可诱敌深入。<br>v11 档案：新增「图鉴」收藏，记录曾经持有的武器、成功进化、击杀的敌人、开局角色与探索记录；收藏即时保存，结算列出本局新增与收集进度。标题页和暂停菜单均可查看图鉴。<br>无尽：胜利后可选择继续无尽或就此结算；无尽中死亡仍计胜利。令 m=min(100,⌊无尽秒数/60⌋)，强度为 Lv.(m+1)：敌人生命×(1+0.25m)、伤害×(1+0.10m)、刷怪密度×min(3,1+0.12m)。基础强度固定在进入无尽时刻，最多取 15 分钟。每 5 分钟降临强化泰坦，生命额外×[1+0.65×min(轮次,100)]，基础生命计算中的角色等级封顶 500；击杀获得宝箱、金币、经验与治疗。成就共 25 个，结算可生成 v11 战绩卡、下载 PNG 或复制文本。地图事件：跟随边缘指示探索可疑宝箱、流浪商人与挑战信标。靠近商人停留即可交易；进入挑战圈后需坚守 30 秒，离圈则挑战结束。</p>
+  <div class="subtitle">V14 · VOIDSTORM CYCLE</div>
+  <p class="copy">五位角色各具特色，先选角色，再从八种武器中任选起始装备；切换角色会重置为其默认武器，选择自动保存。移动、闪避、收集能量，武器自动攻击，单局最多携带六种。武器最高 5 级，搭配对应被动后可进化。<br>存活 15 分钟，或击败第 10 分钟降临的虚空泰坦。精英每 2 分 30 秒出现，击败后拾取宝箱三选一。<br>3 分 30 秒后留意自爆虚空体的引信光圈。星辉泉回复生命并减缓敌人；虚空裂隙会持续伤害双方，可诱敌深入。<br>v12 暗潮：第 4 分钟起，支援敌人「虚空祭司」会保持中距离绕行，蓄力治疗附近普通敌人，并周期召唤援军，请优先击杀；其召唤物不掉经验与道具。同屏最多 3 名祭司，治疗设有单次上限和目标冷却。图鉴共 36 条，收藏即时保存，标题页和暂停菜单均可查看，结算列出本局新增与收集进度。<br>无尽：胜利后可选择继续无尽或就此结算；无尽中死亡仍计胜利。令 m=min(100,⌊无尽秒数/60⌋)，强度为 Lv.(m+1)：敌人生命×(1+0.25m)、伤害×(1+0.10m)、刷怪密度×min(3,1+0.12m)。基础强度固定在进入无尽时刻，最多取 15 分钟。每 5 分钟降临强化泰坦，生命额外×[1+0.65×min(轮次,100)]，基础生命计算中的角色等级封顶 500；击杀获得宝箱、金币、经验与治疗。虚空风暴：约 2 分钟后开始天气循环，此后每 90–130 秒触发 25–35 秒；星尘雨扩大经验磁吸但加快敌人，虚空乱流阵风推双方并令武器冷却缩短 10%，暗蚀雾降低敌人接触伤害 20%并提高经验获取 25%。成就共 30 个，结算可生成 v14 战绩卡、下载 PNG 或复制文本。诅咒契约：开局可选最多 3 条负面修正，换取更高虚空碎片。地图事件：跟随边缘指示探索可疑宝箱、流浪商人与挑战信标。靠近商人停留即可交易；进入挑战圈后需坚守 30 秒，离圈则挑战结束。</p>
   <div class="guide">
    <span>✦ 飞弹 + 时序芯片 → 虚空蜂群</span><span>✧ 利刃 + 相位推进器 → 星环锯刃</span>
    <span>ϟ 闪电 + 湮灭棱镜 → 天罚雷网</span><span>◎ 新星 + 虚空核心 → 超新星</span>
@@ -54,6 +56,10 @@
    <small id="startWeaponHint">切换角色将重置为该角色默认武器；可手动更换并自动保存，起始武器计入六种武器上限。</small>
    <small id="startWeaponInfo" aria-live="polite"></small>
   </div>
+  <style>
+  .cursePicker{margin:16px 0;text-align:left}.cursePicker>label{display:block;font-size:13px;font-weight:700;color:#d7fff3}.curseCards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}.curseCard{min-width:0;min-height:112px;padding:10px;text-align:left;border-radius:10px;background:linear-gradient(150deg,#241b35,#0a1124);border:1px solid #b47bff66;overflow-wrap:anywhere}.curseCard strong,.curseCard small,.curseCard em{display:block}.curseCard strong{color:#f6e6ff;margin-bottom:5px}.curseCard small{color:#b9c8dc;font-size:11px;line-height:1.55}.curseCard em{color:#ffe297;font-style:normal;font-size:11px;margin-top:7px}.curseCard.selected{border-color:#ff8fbd;background:#43233d;box-shadow:0 0 16px #ff639933}.cursePicker small{color:#9eb4c7;font-size:11px;line-height:1.6}.curseHud{position:absolute;top:48px;left:16px;max-width:min(560px,75vw);font-size:11px;color:#ffe297;border-color:#ffe29766;white-space:normal}@media(max-width:650px){.curseCards{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.curseCard{min-height:0;padding:9px}.curseCard small{font-size:10px}.curseHud{top:43px;left:9px;max-width:86vw;font-size:10px}}
+  </style>
+  <div id="cursePicker" class="cursePicker" role="group" aria-label="选择诅咒契约"><label>诅咒契约 · 最多同时选择 3 条</label><div id="curseCards"></div><small>开局选择负面修正，换取更高虚空碎片；不选则为普通局。</small></div>
   <button class="primary" id="startBtn">开始生存</button>
   <div class="menuActions"><button id="achievementsBtn">成就</button><button id="codexBtn">图鉴</button><button id="settingsBtn">设置</button><button id="growthBtn">永久成长 · ◆ <span id="shardCount">0</span></button></div>
   <div class="mutedNote">先选角色与起始武器 · Tab 切换控件，Enter / 空格确认<br>WASD / 方向键移动 · 1 / 2 / 3 选择奖励 · M 静音 · Esc 暂停<br><span style="color:#63eaff">◆ 1</span>　<span style="color:#7effb7">◆ 5</span>　<span style="color:#dca3ff">◆ 20</span> 经验　·　磁铁吸取全场经验，炸弹清场，医疗包回复生命</div>
@@ -84,7 +90,7 @@
   </div>
   <div id="endRunDetails" class="endDetails"></div>
   <div class="menuActions shareActions"><button id="generateCardBtn">生成战绩卡</button><button id="copyRunBtn">复制战绩文本</button></div>
-  <div id="sharePreview" hidden><img id="shareImage" width="1080" height="1350" alt="本局 VOID SURVIVORS v11 战绩卡预览"><div class="menuActions shareActions"><a id="downloadCardBtn" download>下载 PNG</a></div></div>
+  <div id="sharePreview" hidden><img id="shareImage" width="1080" height="1350" alt="本局 VOID SURVIVORS v14 战绩卡预览"><div class="menuActions shareActions"><a id="downloadCardBtn" download>下载 PNG</a></div></div>
   <textarea id="shareText" aria-label="战绩文本，可全选后手动复制" readonly hidden></textarea>
   <p id="shareStatus" class="mutedNote" role="status" aria-live="polite"></p>
   <button class="primary" id="retryBtn">再来一局</button>
@@ -114,6 +120,14 @@ const weaponMeta={
 };
 weaponMeta.frost={name:"寒霜棱镜",icon:"❄",color:"#8ce8ff",evoColor:"#d8fbff",evo:"绝对零度",req:"cooldown",desc:"朝最近敌人扇形发射贯穿冰棱，命中后持续减速。",up:"增加冰棱数量与伤害，强化减速、延长持续时间并缩短冷却。",evoDesc:"十一枚宽幅冰棱穿透敌群，强力减速，并有几率短暂冻结敌人。"};
 weaponMeta.boomerang={name:"星轨回旋镖",icon:"✵",color:"#a59bff",evoColor:"#ffe59a",evo:"永恒星环",req:"speed",desc:"朝最近敌人掷出旋转星刃，飞出一段距离后返回玩家；去程与回程可各贯穿命中同一敌人一次。",up:"增加回旋镖数量与伤害，提高飞行距离和速度，并缩短投掷冷却。",evoDesc:"六枚巨型金色星环往返贯穿，回程自动追踪玩家当前位置；命中令普通敌人减速 38%，持续 1.8 秒，精英与首领效果降低。"};
+const curseMeta={
+ bloodmoon:{name:'血月',icon:'☾',desc:'敌人生命 +30%',shard:1.2,enemyHp:1.3},
+ tide:{name:'狂潮',icon:'≋',desc:'刷怪密度 +35%',shard:1.2,density:1.35},
+ fragile:{name:'脆弱之躯',icon:'♢',desc:'玩家最大生命 -25%',shard:1.25,maxHp:.75},
+ slowdust:{name:'迟缓星尘',icon:'⌁',desc:'玩家移速 -15%',shard:1.15,speed:.85},
+ greed:{name:'贪婪深渊',icon:'◆',desc:'经验获取 -20%，金币 +60%',shard:1.2,growth:.8,gold:1.6},
+ elitehunt:{name:'精英猎场',icon:'♛',desc:'精英间隔缩短、生命 +35%、伤害 +20%',shard:1.3,eliteRate:1.45,eliteHp:1.35,eliteDamage:1.2}
+};
 const passiveMeta={
  speed:{name:"相位推进器",icon:"➤",desc:"移动速度提高 12%。"},
  magnet:{name:"引力磁环",icon:"◉",desc:"经验拾取范围提高 35%。"},
@@ -128,6 +142,13 @@ const storageKey='void_survivors_v3';
 function readV3(){try{const v=JSON.parse(localStorage.getItem(storageKey)||'{}');return v&&typeof v==='object'&&!Array.isArray(v)?v:{}}catch(_){return {}}}
 const savedV3=readV3(),rawSettings=savedV3.settings&&typeof savedV3.settings==='object'?savedV3.settings:{};
 const settings={volume:clamp(Number.isFinite(rawSettings.volume)?rawSettings.volume:.65,0,1),particles:rawSettings.particles!==false,shake:rawSettings.shake!==false,damageText:rawSettings.damageText!==false,muted:rawSettings.muted===true};
+function normalizeCurseIds(value){const list=Array.isArray(value)?value:String(value||'').split(',');return [...new Set(list.map(id=>String(id).trim()).filter(id=>curseMeta[id]))].slice(0,3)}
+let selectedCurses=normalizeCurseIds(savedV3.curses),runCurses=[];
+function curseMultiplier(key,ids=runCurses){return ids.reduce((n,id)=>n*((curseMeta[id]&&curseMeta[id][key])||1),1)}
+function curseBonusPercent(ids=runCurses){return Math.floor((curseMultiplier('shard',ids)-1)*100)}
+function curseLabel(ids=runCurses){return ids.length?ids.map(id=>curseMeta[id].icon+' '+curseMeta[id].name).join('、'):'无（普通局）'}
+function curseInfo(ids=runCurses){return {ids:[...ids],bonusPercent:curseBonusPercent(ids),multipliers:{enemyHp:curseMultiplier('enemyHp',ids),density:curseMultiplier('density',ids),maxHp:curseMultiplier('maxHp',ids),speed:curseMultiplier('speed',ids),growth:curseMultiplier('growth',ids),gold:curseMultiplier('gold',ids),eliteInterval:1/curseMultiplier('eliteRate',ids),eliteHp:curseMultiplier('eliteHp',ids),eliteDamage:curseMultiplier('eliteDamage',ids)}}}
+function gainCoins(amount){coins+=Math.floor(amount*curseMultiplier('gold'))}
 const characterDefaults={magnet:1,growth:1,crit:0,critDamage:1.75};
 const characterMeta=Object.fromEntries(Object.entries({
  balanced:{name:'均衡者',icon:'✦',style:'均衡 · 稳定续航',weapon:'missile',hp:100,speed:205,damage:1,regen:.3},
@@ -162,14 +183,95 @@ const achievementDefs=[
  {id:'endlessTitans2',name:'泰坦轮回',desc:'单局在无尽阶段击杀 2 只虚空泰坦',test:()=>endlessBossKills>=2},
  {id:'boomerangEvolution',name:'星轨永续',desc:'将星轨回旋镖进化为永恒星环',test:()=>!!evolutions.boomerang},
  {id:'codexHalf',name:'虚空档案员',desc:'累计收集至少一半图鉴条目',test:()=>codexCount()*2>=codexEntries().length},
- {id:'codexComplete',name:'群星全书',desc:'累计收集全部图鉴条目',test:()=>codexCount()===codexEntries().length}
+ {id:'codexComplete',name:'群星全书',desc:'累计收集全部图鉴条目',test:()=>codexCount()===codexEntries().length},
+ {id:'priestSlayer',name:'断祷者',desc:'单局击杀 10 名虚空祭司',test:()=>runStats.priestKills>=10},
+ {id:'curseEndurer',name:'契约求生',desc:'带满 3 条诅咒存活 5 分钟',test:()=>runCurses.length>=3&&time>=300},
+ {id:'curseVictor',name:'诅咒凯旋',desc:'带任意诅咒胜利或击杀虚空泰坦',test:()=>runCurses.length>0&&(runBossKills>0||time>=900||phase==='endlessChoice')},
+ {id:'stormWalker',name:'穿越风暴',desc:'单局经历星尘雨、虚空乱流与暗蚀雾',test:()=>weather.history.length===3},
+ {id:'eclipseHunter',name:'雾中猎手',desc:'暗蚀雾期间击杀 100 个敌人',test:()=>runStats.eclipseKills>=100}
 ];
 const profile={bestEndless:clamp(Number.isFinite(savedV3.bestEndless)?savedV3.bestEndless:0,0,1e12),shards:clamp(Math.floor(Number.isFinite(savedV3.shards)?savedV3.shards:0),0,1e9),upgrades:Object.fromEntries(Object.keys(perkMeta).map(id=>[id,clamp(Math.floor(Number(savedV3.upgrades&&savedV3.upgrades[id])||0),0,5)])),achievements:Object.fromEntries(achievementDefs.filter(a=>savedV3.achievements&&savedV3.achievements[a.id]).map(a=>[a.id,Number(savedV3.achievements[a.id])||1]))};
 let selectedCharacter=Object.keys(characterMeta).includes(savedV3.character)?savedV3.character:'balanced',selectedStartWeapon=Object.keys(weaponMeta).includes(savedV3.startWeapon)?savedV3.startWeapon:characterMeta[selectedCharacter].weapon,runCharacter=selectedCharacter,runStartWeapon=selectedStartWeapon,runUpgrades={...profile.upgrades},runAchievements=[],runEliteKills=0,runBossKills=0,runShards=0,runSettled=false,metaKind='',metaReturn='title',achievementQueue=[],achievementClock=0;
-function saveV3(){try{localStorage.setItem(storageKey,JSON.stringify({settings,shards:profile.shards,upgrades:profile.upgrades,achievements:profile.achievements,character:selectedCharacter,startWeapon:selectedStartWeapon,bestEndless:profile.bestEndless,codex:profile.codex}))}catch(_){}}
+function saveV3(){try{localStorage.setItem(storageKey,JSON.stringify({settings,shards:profile.shards,upgrades:profile.upgrades,achievements:profile.achievements,character:selectedCharacter,startWeapon:selectedStartWeapon,bestEndless:profile.bestEndless,codex:profile.codex,curses:selectedCurses}))}catch(_){}}
 let settledRun=null;
 const enemyDefs={normal:[25,58,13,"#ff5b90",9],fast:[17,108,9,"#ffad65",7],heavy:[94,33,21,"#ae7bff",18],ranged:[36,43,14,"#58d9ff",9],splitter:[54,52,17,"#76efa9",11],charger:[42,65,14,"#ff775c",12],bomber:[21,91,12,"#ff547c",23]};
 const codexGroups={weapons:'武器与进化',enemies:'敌人',characters:'角色',world:'地形与事件'};
+enemyDefs.priest=[68,39,16,'#e6ed83',15];
+const priestRules={limit:3,radius:190,healEvery:8,healLock:8,summonEvery:19,summons:12};
+function priestCount(){let n=0;for(const e of enemies)if(!e.dead&&e.type==='priest')n++;return n}
+function priestSummonCount(){let n=0;for(const e of enemies)if(!e.dead&&e.summoned)n++;return n}
+function priestCanHeal(e,q){
+ return !q.dead&&q!==e&&!q.elite&&!q.boss&&!q.eventEntity&&q.type!=='mimic'&&q.type!=='priest'&&q.hp<q.maxHp-.01&&time>=(q.priestHealReady||0)&&dist2(e,q)<=priestRules.radius**2
+}
+function priestHeal(e){
+ wave(e.x,e.y,priestRules.radius,e.color,.7);wave(e.x,e.y,priestRules.radius*.7,'#faffcf',.5);burst(e.x,e.y,e.color,14,130);
+ for(const q of enemies){
+  if(!priestCanHeal(e,q))continue;
+  // 所有祭司共用目标治疗冷却；每次最多回复目标上限的 6%，且绝对回复量不超过 10。
+  const amount=Math.min(q.maxHp-q.hp,q.maxHp*.06,6+Math.min(4,difficultyTime()/180));
+  q.hp=Math.min(q.maxHp,q.hp+amount);q.priestHealReady=time+priestRules.healLock;runStats.priestHealing+=amount;
+  floatText(q.x,q.y-q.r-6,'+'+amount.toFixed(1),e.color);burst(q.x,q.y,e.color,2,55)
+ }
+}
+function priestSummon(e){
+ wave(e.x,e.y,85,e.color,.55);burst(e.x,e.y,'#faffcf',18,180);
+ let room=Math.min(priestRules.summons-priestSummonCount(),limits.enemies-liveCount);
+ for(let i=0;i<e.castCount&&room>0;i++){
+  const a=e.summonAngle+i*TAU/e.castCount,q=spawnEnemy('normal',e.x+Math.cos(a)*42,e.y+Math.sin(a)*42);
+  if(!q)break;
+  // 召唤物复用普通虚空体全部缩放；击杀仍计数，但不掉经验、补给或其他战利品。
+  q.summoned=true;runStats.priestSummoned++;room--;wave(q.x,q.y,24,e.color,.4);burst(q.x,q.y,e.color,5,85)
+ }
+}
+function updatePriest(e,dt,dx,dy,d){
+ if(time<(e.freezeUntil||0))return;
+ e.healClock-=dt;e.summonClock-=dt;
+ if(e.cast){
+  e.castLeft=Math.max(0,e.castLeft-dt);
+  if(e.castLeft<=0){
+   const kind=e.cast;e.cast='';
+   if(kind==='heal'){priestHeal(e);e.healClock=priestRules.healEvery+rand(0,1)}
+   else{priestSummon(e);e.summonClock=priestRules.summonEvery+rand(0,3)}
+  }
+  return
+ }
+ if(d<780&&(e.healClock<=0||e.summonClock<=0)){
+  e.cast=e.summonClock<=0?'summon':'heal';e.castTotal=e.cast==='heal'?1.25:1.6;e.castLeft=e.castTotal;
+  e.castCount=Math.random()<.45?3:2;e.summonAngle=rand(0,TAU);burst(e.x,e.y,e.color,5,50);return
+ }
+ const radial=d>340?1:d<260?-1:clamp((d-300)/80,-.4,.4),tangent=.72*e.orbit,n=Math.hypot(radial,tangent)||1;
+ e.x+=(dx/d*radial-dy/d*tangent)/n*e.speed*dt;e.y+=(dy/d*radial+dx/d*tangent)/n*e.speed*dt
+}
+function interruptPriest(e){
+ wave(e.x,e.y,80,e.color,.4);wave(e.x,e.y,38,'#faffcf',.25);burst(e.x,e.y,e.color,20,175);
+ floatText(e.x,e.y-e.r-24,e.cast==='heal'?'治疗中断':'祷告中断','#faffcf');e.cast=''
+}
+function drawPriest(e){
+ ctx.save();glow(0,0,43,e.color,.7);
+ if(e.cast){
+  const heal=e.cast==='heal',progress=1-clamp(e.castLeft/e.castTotal,0,1),radius=heal?priestRules.radius:72;
+  ctx.fillStyle=e.color;ctx.globalAlpha=.035+.04*progress;ctx.beginPath();ctx.arc(0,0,radius,0,TAU);ctx.fill();
+  ctx.globalAlpha=.45+.3*Math.sin(time*10)**2;ctx.strokeStyle=e.color;ctx.lineWidth=1.5;ctx.setLineDash([7,6]);ctx.beginPath();ctx.arc(0,0,radius,0,TAU);ctx.stroke();ctx.setLineDash([]);
+  if(heal){
+   let links=0;ctx.globalAlpha=.4+.35*progress;ctx.lineWidth=1;ctx.beginPath();
+   for(const q of enemies)if(priestCanHeal(e,q)){ctx.moveTo(0,0);ctx.lineTo(q.x-e.x,q.y-e.y);if(++links>=12)break}
+   ctx.stroke()
+  }else{
+   ctx.globalAlpha=.8;
+   for(let i=0;i<e.castCount;i++){
+    const a=e.summonAngle+i*TAU/e.castCount,x=Math.cos(a)*42,y=Math.sin(a)*42;
+    ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(x,y);ctx.stroke();ctx.beginPath();ctx.arc(x,y,8+7*progress,0,TAU);ctx.stroke()
+   }
+  }
+  ctx.globalAlpha=1;ctx.lineWidth=3;ctx.strokeStyle='#faffcf';ctx.beginPath();ctx.arc(0,0,e.r+12,-Math.PI/2,-Math.PI/2+TAU*progress);ctx.stroke();
+  ctx.font='bold 10px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle=e.color;ctx.fillText(heal?'治疗蓄力':'召唤蓄力',0,-e.r-46)
+ }
+ ctx.globalAlpha=1;ctx.fillStyle='#4a5130';ctx.strokeStyle=e.color;ctx.lineWidth=2;
+ ctx.beginPath();ctx.moveTo(0,-e.r);ctx.lineTo(e.r*.62,-e.r*.22);ctx.lineTo(e.r*.95,e.r*.9);ctx.lineTo(0,e.r*.55);ctx.lineTo(-e.r*.95,e.r*.9);ctx.lineTo(-e.r*.62,-e.r*.22);ctx.closePath();ctx.fill();ctx.stroke();
+ ctx.fillStyle='#141d23';ctx.beginPath();ctx.arc(0,-e.r*.25,e.r*.43,0,TAU);ctx.fill();ctx.fillStyle='#faffcf';ctx.fillRect(-6,-6,4,3);ctx.fillRect(2,-6,4,3);
+ ctx.strokeStyle=e.color;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(e.r+5,-9);ctx.lineTo(e.r+5,e.r);ctx.stroke();ctx.beginPath();ctx.arc(e.r+5,-12,4,0,TAU);ctx.stroke();
+ ctx.textAlign='center';ctx.textBaseline='middle';ctx.font='bold 19px system-ui';ctx.fillStyle=e.color;ctx.fillText('☽',0,-e.r-27);ctx.restore()
+}
 const codexEnemyMeta={
  normal:{name:'普通虚空体',icon:'●',desc:'持续追逐玩家，接触造成伤害。'},
  fast:{name:'疾行虚空体',icon:'➤',desc:'移动较快，持续追逐玩家。'},
@@ -177,7 +279,8 @@ const codexEnemyMeta={
  ranged:{name:'远射虚空体',icon:'◇',desc:'尝试与玩家保持距离，发射瞄准玩家的弹丸。'},
  splitter:{name:'分裂虚空体',icon:'◒',desc:'被击杀时可分裂出小型虚空体；清场类攻击可以抑制分裂。'},
  charger:{name:'冲锋虚空体',icon:'➠',desc:'短暂蓄力后沿预警方向冲锋。'},
- bomber:{name:'自爆虚空体',icon:'✹',desc:'接近后点燃引信并范围自爆；需要在引爆前击杀才能收录。'}
+ bomber:{name:'自爆虚空体',icon:'✹',desc:'接近后点燃引信并范围自爆；需要在引爆前击杀才能收录。'},
+ priest:{name:'虚空祭司',icon:'☽',desc:'第 4 分钟起低权重出现，同屏最多 3 名；保持约 260–340 像素距离绕行。蓄力后治疗 190 像素内友军，每轮间隔至少 8 秒，单次最多回复其生命上限的 6% 且不超过 6–10 点，同一目标 8 秒内不会再次受祭司治疗；不治疗祭司、精英、Boss、泰坦或宝箱怪。每轮召唤间隔至少 19 秒，蓄力后召唤 2–3 只普通虚空体，受全场敌人上限约束，祭司召唤物同屏最多 12 只；召唤物仍计击杀，但不掉经验与道具。击杀祭司可中断其施法，应优先处理。'}
 };
 profile.codex=Object.create(null);
 const rawCodex=savedV3.codex;
@@ -221,12 +324,17 @@ function collectCodex(...ids){
 }
 function renderCodex(box){
  const p=codexProgress(),entries=codexEntries();
- box.innerHTML=`<div class='subtitle'>V11 · VOID CODEX</div><h2 id='metaHeading'>图鉴 · ${p.collected} / ${p.total} · ${p.percent}%</h2><progress class='codexProgress' max='${p.total}' value='${p.collected}' aria-label='图鉴总收集进度'></progress><div class='codexSummary'>${Object.values(p.groups).map(g=>`<span class='chip'>${g.name} ${g.collected} / ${g.total}</span>`).join('')}</div><p class='mutedNote'>武器按曾持有、进化按成功进化；敌人按击杀（精英同时记录其类型，宝箱怪仅归敌人）；角色按开局；地形按踏入；商人按成交、挑战按成功完成。收藏即时保存，结算列出本局新增。</p><div class='codexRows' tabindex='0' role='region' aria-label='图鉴条目，上下滚动查看'>${Object.entries(codexGroups).map(([id,name])=>`<section class='codexSection'><h3>${name} · ${p.groups[id].collected} / ${p.groups[id].total}</h3><div class='codexGrid'>${entries.filter(e=>e.group===id).map(e=>{const owned=profile.codex[e.id]===true;return `<article class='metaRow codexCard${owned?' earned':''}'><b>${owned?e.icon:'◇'} ${owned?e.name:'？？？'}</b><small>${owned?'已收集':'未收集'} · ${owned?e.desc:e.hint}</small></article>`;}).join('')}</div></section>`).join('')}</div>`;
+ box.innerHTML=`<div class='subtitle'>V14 · VOID STORMS</div><h2 id='metaHeading'>图鉴 · ${p.collected} / ${p.total} · ${p.percent}%</h2><progress class='codexProgress' max='${p.total}' value='${p.collected}' aria-label='图鉴总收集进度'></progress><div class='codexSummary'>${Object.values(p.groups).map(g=>`<span class='chip'>${g.name} ${g.collected} / ${g.total}</span>`).join('')}</div><p class='mutedNote'>武器按曾持有、进化按成功进化；敌人按击杀（精英同时记录其类型，宝箱怪仅归敌人）；角色按开局；地形按踏入；商人按成交、挑战按成功完成。收藏即时保存，结算列出本局新增。</p><div class='codexRows' tabindex='0' role='region' aria-label='图鉴条目，上下滚动查看'>${Object.entries(codexGroups).map(([id,name])=>`<section class='codexSection'><h3>${name} · ${p.groups[id].collected} / ${p.groups[id].total}</h3><div class='codexGrid'>${entries.filter(e=>e.group===id).map(e=>{const owned=profile.codex[e.id]===true;return `<article class='metaRow codexCard${owned?' earned':''}'><b>${owned?e.icon:'◇'} ${owned?e.name:'？？？'}</b><small>${owned?'已收集':'未收集'} · ${owned?e.desc:e.hint}</small></article>`;}).join('')}</div></section>`).join('')}</div>`;
  box.querySelector('.codexRows').focus({preventScroll:true})
 }
 function renderRunCodex(){
  const p=codexProgress(),entries=codexEntries(),fresh=runCodex.map(id=>entries.find(e=>e.id===id)).filter(Boolean);
  return `<div class='runCodex'><strong>图鉴收藏：${runCodexStart} → ${p.collected} / ${p.total}（${p.percent}%）</strong><div>本局新收集（${fresh.length}）：${fresh.length?fresh.map(e=>`<span class='chip'>${e.icon} ${e.name}</span>`).join(' '):'无'}</div></div>`
+}
+function renderCursePicker(){
+ const box=$('curseCards');if(!box)return;
+ box.innerHTML=Object.entries(curseMeta).map(([id,c])=>`<button class='curseCard${selectedCurses.includes(id)?' selected':''}' data-curse='${id}' aria-pressed='${selectedCurses.includes(id)}'><strong>${c.icon} ${c.name}</strong><small>${c.desc}</small><em>碎片 +${Math.round((c.shard-1)*100)}%</em></button>`).join('');
+ for(const el of box.querySelectorAll('[data-curse]'))el.onclick=()=>{const id=el.dataset.curse;if(selectedCurses.includes(id))selectedCurses=selectedCurses.filter(q=>q!==id);else if(selectedCurses.length<3)selectedCurses=[...selectedCurses,id];else return;saveV3();renderTitle()}
 }
 function renderTitle(){
  const progress=codexProgress();$('codexBtn').textContent='图鉴 '+progress.collected+' / '+progress.total;
@@ -235,7 +343,7 @@ function renderTitle(){
  if(!best.isConnected)$('startBtn').before(best);
  best.textContent='历史最佳无尽：'+fmtTime(profile.bestEndless);
  $('characterCards').innerHTML=Object.entries(characterMeta).map(([id,c])=>`<button class='character${id===selectedCharacter?' selected':''}' data-character='${id}' aria-pressed='${id===selectedCharacter}'><b>${c.icon} ${c.name}</b><small>${c.style}</small><small>生命 ${c.hp} · 移速 ${c.speed}<br>伤害 ×${c.damage} · 回复 ${c.regen}/秒${c.crit?`<br>暴击 ${Math.round(c.crit*100)}% · 暴伤 ×${c.critDamage}`:''}${c.magnet!==1||c.growth!==1?`<br>经验拾取范围 +${Math.round((c.magnet-1)*100)}%<br>经验获取 +${Math.round((c.growth-1)*100)}%`:''}<br>默认：${weaponMeta[c.weapon].name}</small></button>`).join('');
- renderStartWeapon();
+ renderStartWeapon();renderCursePicker();
  for(const el of $('characterCards').querySelectorAll('[data-character]'))el.onclick=()=>{
   if(phase!=='title'||selectedCharacter===el.dataset.character)return;
   selectedCharacter=el.dataset.character;selectedStartWeapon=characterMeta[selectedCharacter].weapon;saveV3();renderTitle();
@@ -348,20 +456,20 @@ function renderMeta(){
 }
 function settleRun(win,reason=''){
  if(runSettled)return;runSettled=true;const evos=Object.keys(evolutions).filter(id=>evolutions[id]).map(id=>weaponMeta[id].evo);
- runShards=Math.max(0,Math.floor(kills/20+time/30+coins/100)+runEliteKills*5+runBossKills*30+evos.length*5+(win?20:0));profile.shards+=runShards;saveV3();renderTitle();
+ const baseShards=Math.floor(kills/20+time/30+coins/100)+runEliteKills*5+runBossKills*30+evos.length*5+(win?20:0);runShards=Math.max(0,Math.floor(baseShards*curseMultiplier('shard')));profile.shards+=runShards;saveV3();renderTitle();
  const d=settledRun=captureRun(win,reason);
- $('endRunDetails').innerHTML=renderRunCodex()+`${d.endless?'<div><strong>无尽 +'+fmtTime(d.endlessTime)+' · 强度 Lv.'+d.endlessLevel+'</strong><br>无尽击杀：'+d.endlessKills+' · 无尽 Boss 击杀：'+d.endlessBossKills+'<br>历史最佳无尽：'+fmtTime(d.bestEndless)+'<br><small>无尽击杀与 Boss 数仅统计进入无尽后的击杀；上方存活时间与击杀为本局总计。</small></div>':''}<div>${d.character} · 起始武器：${d.startWeapon}<br><strong>虚空碎片 +${d.shards}</strong> · 持有 ◆ ${d.shardsTotal}</div><div>总伤害输出：${Math.round(d.stats.damageDealt).toLocaleString()} · 承受伤害：${Math.round(d.stats.damageTaken).toLocaleString()}<br>精英击杀：${d.stats.eliteKills} · Boss 击杀：${d.stats.bossKills}</div><div>事件完成：<strong>${d.stats.eventsCompleted}</strong> · 宝箱怪击杀：${d.stats.mimicKills}<br>商人交易：${d.stats.merchantTrades} 次 · 挑战成功：${d.stats.challengeWins}</div><div>地形停留：星辉泉 ${d.stats.springSeconds.toFixed(1)} 秒 / 虚空裂隙 ${d.stats.riftSeconds.toFixed(1)} 秒</div><div>本局武器：${d.weapons.map(runWeaponText).join('、')||'无'}</div><div>本局武器进化：${d.weapons.filter(w=>w.evolved).map(w=>w.name).join('、')||'无'}</div><div>成就总进度：${d.achievementsUnlocked} / ${d.achievementsTotal}</div><div>本局新解锁成就（${d.newAchievements.length}）：${d.newAchievements.length?d.newAchievements.map(name=>'<div>★ '+name+'</div>').join(''):'无'}</div>`
+ $('endRunDetails').innerHTML=renderRunCodex()+`${d.endless?'<div><strong>无尽 +'+fmtTime(d.endlessTime)+' · 强度 Lv.'+d.endlessLevel+'</strong><br>无尽击杀：'+d.endlessKills+' · 无尽 Boss 击杀：'+d.endlessBossKills+'<br>历史最佳无尽：'+fmtTime(d.bestEndless)+'<br><small>无尽击杀与 Boss 数仅统计进入无尽后的击杀；上方存活时间与击杀为本局总计。</small></div>':''}<div>${d.character} · 起始武器：${d.startWeapon}<br><strong>虚空碎片 +${d.shards}</strong> · 持有 ◆ ${d.shardsTotal}</div><div>总伤害输出：${Math.round(d.stats.damageDealt).toLocaleString()} · 承受伤害：${Math.round(d.stats.damageTaken).toLocaleString()}<br>精英击杀：${d.stats.eliteKills} · Boss 击杀：${d.stats.bossKills} · 祭司击杀：${d.stats.priestKills}</div><div>事件完成：<strong>${d.stats.eventsCompleted}</strong> · 宝箱怪击杀：${d.stats.mimicKills}<br>商人交易：${d.stats.merchantTrades} 次 · 挑战成功：${d.stats.challengeWins}</div><div>地形停留：星辉泉 ${d.stats.springSeconds.toFixed(1)} 秒 / 虚空裂隙 ${d.stats.riftSeconds.toFixed(1)} 秒</div><div>虚空风暴：经历 ${d.weather.events} 次 · ${d.weather.types.map(id=>weatherMeta[id].name).join('、')||'无'} · 暗蚀雾击杀 ${d.stats.eclipseKills}</div><div>本局武器：${d.weapons.map(runWeaponText).join('、')||'无'}</div><div>本局武器进化：${d.weapons.filter(w=>w.evolved).map(w=>w.name).join('、')||'无'}</div><div>成就总进度：${d.achievementsUnlocked} / ${d.achievementsTotal}</div><div>本局新解锁成就（${d.newAchievements.length}）：${d.newAchievements.length?d.newAchievements.map(name=>'<div>★ '+name+'</div>').join(''):'无'}</div>`
 }
 function captureRun(win,reason){
  const now=new Date(),pad=n=>String(n).padStart(2,'0'),date=now.getFullYear()+'-'+pad(now.getMonth()+1)+'-'+pad(now.getDate());
- return {win,result:endless?'无尽征程结束 · 胜利':win?'虚空征服者 · 胜利':'生存失败',endless,endlessTime:endlessElapsed(),endlessLevel:endlessFactors().level,endlessKills:endless?Math.max(0,kills-endlessStartKills):0,endlessBossKills,bestEndless:profile.bestEndless,reason,character:characterMeta[runCharacter].name,startWeapon:weaponMeta[runStartWeapon].name,time,level,kills,bestCombo,coins,bestTime:Math.max(time,highscore),evolutionCount:Object.values(evolutions).filter(Boolean).length,shards:runShards,shardsTotal:profile.shards,stats:{...runStats,eliteKills:runEliteKills,bossKills:runBossKills},weapons:Object.entries(weapons).map(([id,lv])=>({name:evolutions[id]?weaponMeta[id].evo:weaponMeta[id].name,level:lv,evolved:!!evolutions[id]})),newAchievements:runAchievements.map(id=>achievementDefs.find(a=>a.id===id).name),achievementsUnlocked:Object.keys(profile.achievements).length,achievementsTotal:achievementDefs.length,date,dateTime:date+' '+pad(now.getHours())+':'+pad(now.getMinutes())}
+ return {win,result:endless?'无尽征程结束 · 胜利':win?'虚空征服者 · 胜利':'生存失败',endless,endlessTime:endlessElapsed(),endlessLevel:endlessFactors().level,endlessKills:endless?Math.max(0,kills-endlessStartKills):0,endlessBossKills,bestEndless:profile.bestEndless,reason,character:characterMeta[runCharacter].name+' · 诅咒：'+curseLabel(runCurses).split('、').join('/')+' · 碎片 +'+curseBonusPercent(runCurses)+'%',curses:curseInfo(runCurses),startWeapon:weaponMeta[runStartWeapon].name,time,level,kills,bestCombo,coins,bestTime:Math.max(time,highscore),evolutionCount:Object.values(evolutions).filter(Boolean).length,shards:runShards,shardsTotal:profile.shards,stats:{...runStats,eliteKills:runEliteKills,bossKills:runBossKills},weather:{events:weather.events,types:[...weather.history],counts:{...weather.counts}},weapons:Object.entries(weapons).map(([id,lv])=>({name:evolutions[id]?weaponMeta[id].evo:weaponMeta[id].name,level:lv,evolved:!!evolutions[id]})),newAchievements:runAchievements.map(id=>achievementDefs.find(a=>a.id===id).name),achievementsUnlocked:Object.keys(profile.achievements).length,achievementsTotal:achievementDefs.length,date,dateTime:date+' '+pad(now.getHours())+':'+pad(now.getMinutes())}
 }
 function runWeaponText(w){return (w.evolved?'★ ':'')+w.name+' Lv.'+w.level+(w.evolved?'（已进化）':'')}
 function resetShareCard(){
  settledRun=null;$('sharePreview').hidden=true;$('shareImage').removeAttribute('src');$('downloadCardBtn').removeAttribute('href');$('downloadCardBtn').removeAttribute('download');$('shareText').value='';$('shareText').hidden=true;$('shareStatus').textContent=''
 }
 function shareRunText(d){
- return ['VOID SURVIVORS v11',d.result,...(d.endless?['无尽时长：'+fmtTime(d.endlessTime)+' · 强度 Lv.'+d.endlessLevel,'无尽击杀（仅进入无尽后）：'+d.endlessKills+' · 无尽 Boss 击杀：'+d.endlessBossKills,'历史最佳无尽：'+fmtTime(d.bestEndless)]:[]),'角色：'+d.character+' · 起始武器：'+d.startWeapon,'存活时间：'+fmtTime(d.time)+' · 等级：'+d.level+' · 击杀：'+d.kills,'最高连杀：'+d.bestCombo+' · 金币结余：'+d.coins,'总伤害：'+Math.round(d.stats.damageDealt).toLocaleString(),'精英击杀：'+d.stats.eliteKills+' · Boss 击杀：'+d.stats.bossKills,'事件完成：'+d.stats.eventsCompleted+' · 宝箱怪：'+d.stats.mimicKills+' · 商人交易：'+d.stats.merchantTrades+' · 挑战成功：'+d.stats.challengeWins,'武器构筑：'+(d.weapons.map(runWeaponText).join('；')||'无'),'本局新解锁成就：'+d.newAchievements.length+(d.newAchievements.length?'（'+d.newAchievements.join('、')+'）':''),'成就总进度：'+d.achievementsUnlocked+' / '+d.achievementsTotal,'结算日期：'+d.dateTime].join('\n')
+ return ['VOID SURVIVORS v14',d.result,'天气：经历 '+d.weather.events+' 次 · '+(d.weather.types.map(id=>weatherMeta[id].name).join('、')||'无'),...(d.endless?['无尽时长：'+fmtTime(d.endlessTime)+' · 强度 Lv.'+d.endlessLevel,'无尽击杀（仅进入无尽后）：'+d.endlessKills+' · 无尽 Boss 击杀：'+d.endlessBossKills,'历史最佳无尽：'+fmtTime(d.bestEndless)]:[]),'角色：'+d.character+' · 起始武器：'+d.startWeapon,'存活时间：'+fmtTime(d.time)+' · 等级：'+d.level+' · 击杀：'+d.kills,'最高连杀：'+d.bestCombo+' · 金币结余：'+d.coins,'总伤害：'+Math.round(d.stats.damageDealt).toLocaleString(),'精英击杀：'+d.stats.eliteKills+' · Boss 击杀：'+d.stats.bossKills+' · 祭司击杀：'+d.stats.priestKills,'事件完成：'+d.stats.eventsCompleted+' · 宝箱怪：'+d.stats.mimicKills+' · 商人交易：'+d.stats.merchantTrades+' · 挑战成功：'+d.stats.challengeWins,'武器构筑：'+(d.weapons.map(runWeaponText).join('；')||'无'),'本局新解锁成就：'+d.newAchievements.length+(d.newAchievements.length?'（'+d.newAchievements.join('、')+'）':''),'成就总进度：'+d.achievementsUnlocked+' / '+d.achievementsTotal,'结算日期：'+d.dateTime].join('\n')
 }
 function generateShareCard(){
  const d=settledRun;if(phase!=='end'||!d)return;
@@ -378,7 +486,7 @@ function generateShareCard(){
    c.fillText(s,x,y)
   };
   const panel=(x,y,w,h)=>{c.fillStyle='#0b1832d9';c.fillRect(x,y,w,h);c.strokeStyle='#68f5ff38';c.lineWidth=1.5;c.strokeRect(x,y,w,h)};
-  text('VOID SURVIVORS v11',64,102,952,48,'#e6fcff',900);text(d.achievementsTotal+' 项成就 · VOID CODEX',64,143,952,22,'#7deeff');
+  text('VOID SURVIVORS v14',64,102,952,48,'#e6fcff',900);text(d.achievementsTotal+' 项成就 · CURSED CONTRACTS',64,143,952,22,'#7deeff');
   text(d.result,64,220,952,54,d.win?'#a7ffdf':'#ff86af',900);text('角色：'+d.character+'  /  起始武器：'+d.startWeapon,64,270,952,28);text(d.reason,64,308,952,20,'#a8c3d8',400);
   const metrics=[['存活时间',fmtTime(d.time)],['等级',d.level],['击杀',d.kills],['最高连杀',d.bestCombo],['总伤害',Math.round(d.stats.damageDealt).toLocaleString()],['金币结余',d.coins],['精英击杀',d.stats.eliteKills],['Boss 击杀',d.stats.bossKills],['事件完成数',d.stats.eventsCompleted]],tileWidth=920/3;
   metrics.forEach(([label,value],i)=>{const x=64+(i%3)*(tileWidth+16),y=334+Math.floor(i/3)*106;panel(x,y,tileWidth,90);text(label,x+18,y+28,tileWidth-36,20,'#9fbcd0');text(value,x+18,y+69,tileWidth-36,34,'#ffffff',800)});
@@ -388,9 +496,9 @@ function generateShareCard(){
   panel(64,1020,952,148);text('本局新解锁成就：'+d.newAchievements.length+' 个',84,1059,912,28,'#ffe297',800);text('成就总进度：'+d.achievementsUnlocked+' / '+d.achievementsTotal,84,1103,912,26,'#d7fff3');
   c.fillStyle='#20314b';c.fillRect(84,1131,912,8);c.fillStyle='#a7ffdf';c.fillRect(84,1131,912*clamp(d.achievementsUnlocked/d.achievementsTotal,0,1),8);
   if(d.endless)text('无尽 +'+fmtTime(d.endlessTime)+' · Lv.'+d.endlessLevel+' · 无尽击杀 '+d.endlessKills+' · 无尽 Boss 击杀 '+d.endlessBossKills,64,1198,952,24,'#ffe297');
-  text('事件：宝箱怪 '+d.stats.mimicKills+' · 商人交易 '+d.stats.merchantTrades+' · 挑战成功 '+d.stats.challengeWins,64,d.endless?1230:1206,952,d.endless?20:22,'#aec8d8');
-  text((d.endless?'历史最佳无尽 '+fmtTime(d.bestEndless)+' · ':'')+'结算日期：'+d.dateTime,64,d.endless?1262:1247,952,d.endless?20:22,'#aec8d8');text('VOID CODEX · V11',64,1288,952,18,'#7deeff');
-  const url=card.toDataURL('image/png'),link=$('downloadCardBtn');$('shareImage').src=url;link.href=url;link.download='VOID_SURVIVORS_v11_'+d.date+'_'+d.kills+'kills.png';$('shareText').value=shareRunText(d);$('shareText').hidden=true;$('sharePreview').hidden=false;$('shareStatus').textContent='战绩卡已在本地生成，可下载 PNG 或复制战绩文本。'
+  text('祭司击杀 '+d.stats.priestKills+' · 宝箱怪 '+d.stats.mimicKills+' · 商人交易 '+d.stats.merchantTrades+' · 挑战成功 '+d.stats.challengeWins,64,d.endless?1230:1206,952,d.endless?20:22,'#aec8d8');
+  text((d.endless?'历史最佳无尽 '+fmtTime(d.bestEndless)+' · ':'')+'结算日期：'+d.dateTime,64,d.endless?1262:1247,952,d.endless?20:22,'#aec8d8');text('CURSED PACTS · V14',64,1288,952,18,'#7deeff');
+  const url=card.toDataURL('image/png'),link=$('downloadCardBtn');$('shareImage').src=url;link.href=url;link.download='VOID_SURVIVORS_v14_'+d.date+'_'+d.kills+'kills.png';$('shareText').value=shareRunText(d);$('shareText').hidden=true;$('sharePreview').hidden=false;$('shareStatus').textContent='战绩卡已在本地生成，可下载 PNG 或复制战绩文本。'
  }catch(_){$('shareStatus').textContent='战绩卡生成失败，请重试；仍可使用“复制战绩文本”。'}
 }
 async function copyRunText(){
@@ -434,7 +542,18 @@ let spawnAcc=0,nextElite=150,eliteWarned=false,bossWarned=false,bossSpawned=fals
 let combo=0,bestCombo=0,comboTimer=0,choiceList=[],toastTimer=0,bannerTime=0,bannerQueue=[],hudClock=0,loadoutDirty=true,shake=0;
 let last=performance.now(),accumulator=0,stepIndex=0,highscore=0;
 let runStats=freshRunStats(),damageCue=null,hitStopUntil=0;
-function freshRunStats(){return {damageDealt:0,damageTaken:0,springSeconds:0,riftSeconds:0,eventsCompleted:0,mimicKills:0,merchantTrades:0,challengeWins:0}}
+function freshRunStats(){return {damageDealt:0,damageTaken:0,springSeconds:0,riftSeconds:0,eventsCompleted:0,mimicKills:0,merchantTrades:0,challengeWins:0,priestKills:0,priestHealing:0,priestSummoned:0,weatherEvents:0,eclipseKills:0}}
+const weatherMeta={stardust:{name:'星尘雨',color:'#b8eaff'},turbulence:{name:'虚空乱流',color:'#9effd5'},eclipse:{name:'暗蚀雾',color:'#c7a4ff'}};
+const weatherDebugId=['stardust','turbulence','eclipse'].includes(params.get('weather'))?params.get('weather'):null;
+function chooseWeather(exclude){const ids=Object.keys(weatherMeta).filter(id=>id!==exclude);return ids[Math.floor(Math.random()*ids.length)]}
+let weather={id:null,endsAt:0,nextAt:120,nextId:chooseWeather(null),lastId:null,gustLeft:0,gustClock:2,gustX:0,gustY:0,events:0,history:[],counts:{stardust:0,turbulence:0,eclipse:0}};
+function resetWeather(){weather={id:null,endsAt:0,nextAt:weatherDebugId?3:120,nextId:weatherDebugId||chooseWeather(null),lastId:null,gustLeft:0,gustClock:2,gustX:0,gustY:0,events:0,history:[],counts:{stardust:0,turbulence:0,eclipse:0}}}
+function beginWeather(id){weather.id=id;weather.lastId=id;weather.endsAt=time+rand(25,35);weather.nextAt=weather.endsAt+rand(65,95);weather.nextId=chooseWeather(id);weather.events++;weather.counts[id]++;if(!weather.history.includes(id))weather.history.push(id);runStats.weatherEvents++;weather.gustLeft=0;weather.gustClock=rand(1.4,2.2);stats();const m=weatherMeta[id],detail=id==='stardust'?'经验磁吸范围 ×3.2 · 敌人移速 +15%':id==='turbulence'?'周期阵风推双方 · 武器冷却 −10%':'边缘暗蚀 · 接触伤害 −20% · 经验获取 +25%';showBanner('虚空风暴 · '+m.name,detail,m.color,2.6)}
+function updateWeather(dt){
+ if(weather.id==='turbulence'){weather.gustLeft=Math.max(0,weather.gustLeft-dt);weather.gustClock-=dt;if(weather.gustClock<=0){const a=rand(0,TAU);weather.gustX=Math.cos(a);weather.gustY=Math.sin(a);weather.gustLeft=.55;weather.gustClock=rand(2.4,3.8)}}
+ if(weather.id&&time>=weather.endsAt){const m=weatherMeta[weather.id];weather.id=null;weather.gustLeft=0;stats();showBanner('风暴消散 · '+m.name,'天气效果已结束，虚空暂归平静',m.color,2.2);return}
+ if(!weather.id&&time>=weather.nextAt)beginWeather(weather.nextId)
+}
 let mapEvent=null,nextEventAt=Infinity,eventCursor=0;
 let endless=false,endlessStart=0,endlessStartKills=0,endlessBossKills=0,endlessBossRound=0,nextEndlessBoss=300,endlessAppliedLevel=-1,endlessSavedBest=profile.bestEndless,victoryOffered=false,victoryReason='';
 const endlessDialog=document.createElement('div');
@@ -449,7 +568,9 @@ function endlessFactors(){
  return {level:endless?m+1:0,hp:1+.25*m,damage:1+.10*m,density:Math.min(3,1+.12*m)}
 }
 function applyEndlessScale(e,s=endlessFactors()){
- if(!endless||e.dead)return e;
+ if(e.dead)return e;
+ if(e.curseHpScale===undefined){const f=curseMultiplier('enemyHp');e.hp*=f;e.maxHp*=f;e.curseHpScale=f}
+ if(!endless)return e;
  const ratio=s.hp/(e.endlessHpScale||1);
  e.hp*=ratio;e.maxHp*=ratio;e.dmg*=s.damage/(e.endlessDamageScale||1);
  e.endlessHpScale=s.hp;e.endlessDamageScale=s.damage;return e
@@ -533,12 +654,12 @@ function defeatMimic(e){
  if(mapEvent&&mapEvent.entity===e)finishMapEvent(true,'宝箱怪已击败 · 拾取金色宝箱获得金币与 25% 生命')
 }
 function collectEventCache(c){
- const amount=c.bonus||32,before=player.hp;coins+=amount;player.hp=Math.min(player.maxHp,player.hp+player.maxHp*.25);
+ const amount=c.bonus||32,before=player.hp;gainCoins(amount);player.hp=Math.min(player.maxHp,player.hp+player.maxHp*.25);
  wave(c.x,c.y,100,'#ffd77b',.5);burst(c.x,c.y,'#ffd77b',18,150);sound('chest');
  showToast('宝箱怪战利品 · 金币 +'+amount+' · 生命 +'+Math.round(player.hp-before),2.6,'#ffe29b')
 }
 function rewardChallenge(e){
- const amount=24+Math.min(20,2*Math.floor(time/60));coins+=amount;
+ const amount=24+Math.min(20,2*Math.floor(time/60));gainCoins(amount);
  for(let i=0;i<6;i++)dropGem(e.x+rand(-75,75),e.y+rand(-75,75),5);
  wave(e.x,e.y,e.r,'#9effd5',.7);burst(e.x,e.y,'#9effd5',22,190);sound('chest');
  finishMapEvent(true,'挑战成功 · 金币 +'+amount+'，信标周围掉落 30 点基础经验')
@@ -621,10 +742,10 @@ function showBanner(title,detail="",color="#ffe29b",duration=2.3,urgent=false){
 }
 function initGame(){
  resetShareCard();
- runStats=freshRunStats();damageCue=null;hitStopUntil=0;
+ runCurses=normalizeCurseIds(params.has('curses')?params.get('curses'):selectedCurses);$('curseHud').textContent=runCurses.length?'诅咒契约 · '+curseLabel(runCurses)+' · 碎片 +'+curseBonusPercent(runCurses)+'%':'诅咒契约 · 无';runStats=freshRunStats();resetWeather();damageCue=null;hitStopUntil=0;
  mapEvent=null;nextEventAt=rand(75,105);eventCursor=Math.random()<.5?0:2;$('shopClose').style.display='none';
  runCharacter=selectedCharacter;runStartWeapon=Object.keys(weaponMeta).includes(selectedStartWeapon)?selectedStartWeapon:characterMeta[runCharacter].weapon;runUpgrades={...profile.upgrades};runAchievements=[];runEliteKills=0;runBossKills=0;runShards=0;runSettled=false;metaKind='';$('metaScreen').style.display='none';achievementQueue.length=0;achievementClock=0;$('achievementToasts').style.display='none';
- time=0;kills=0;level=1;xp=0;xpNeed=24;coins=0;liveCount=0;enemySerial=0;spawnAcc=0;nextElite=150;eliteWarned=false;bossWarned=false;bossSpawned=false;bossRef=null;
+ time=0;kills=0;level=1;xp=0;xpNeed=24;coins=0;liveCount=0;enemySerial=0;spawnAcc=0;nextElite=150/curseMultiplier('eliteRate');eliteWarned=false;bossWarned=false;bossSpawned=false;bossRef=null;
  combo=0;bestCombo=0;comboTimer=0;shake=0;stepIndex=0;choiceList=[];toastTimer=0;bannerTime=0;bannerQueue=[];accumulator=0;hudClock=0;last=performance.now();loadoutDirty=true;
  player={x:0,y:0,vx:0,vy:0,r:15,hp:100,maxHp:100,speed:205,invuln:0,magnet:95,damage:1,cooldown:1,growth:1,crit:0,critDamage:1.75,aim:0};
  world={bladeAngle:0,missileTimer:.2,bladeTimer:0,novaTimer:1.5,chainTimer:1.2,blackholeTimer:1.5,laserTimer:1,frostTimer:.4,boomerangTimer:0,terrainTick:.75,terrainSeen:{},terrain:null,magnetUntil:0,nextWave:300,flash:0};
@@ -633,7 +754,8 @@ function initGame(){
  for(const k of Object.keys(keys))delete keys[k];stopJoy();
  hud.style.display="block";titleScreen.style.display="none";levelScreen.style.display="none";pauseScreen.style.display="none";endScreen.style.display="none";$("banner").classList.remove("show");$("toast").style.opacity="0";
  resetEndlessRun();phase="playing";runCodex=[];runCodexStart=codexCount();collectCodex('character:'+runCharacter,'weapon:'+runStartWeapon);refreshHud();showToast("虚空信号已接入 · 收集能量，构筑进化",2);
- if(params.get('endless')==='1')enterEndless(true)
+ if(params.get('endless')==='1')enterEndless(true);
+ if(params.get('priest')==='1')for(const side of [-1,1]){const e=spawnEnemy('priest',player.x+side*300,player.y+70);if(e)wave(e.x,e.y,55,e.color,.55)}
 }
 const TERRAIN_CELL=800,terrainCache=new Map();
 const terrainMeta={spring:{name:"星辉泉",icon:"✚",color:"#66f5c4"},rift:{name:"虚空裂隙",icon:"ϟ",color:"#f064b5"}};
@@ -668,12 +790,13 @@ function updateTerrain(dt){
 }
 function stats(){
  const c=characterMeta[runCharacter],u=runUpgrades;
- player.speed=c.speed*(1+.04*u.speed+.12*(passives.speed||0));player.magnet=95*c.magnet*(1+.15*u.magnet+.35*(passives.magnet||0));player.maxHp=c.hp+12*u.health+20*(passives.vitality||0);
- player.damage=c.damage*(1+.06*u.damage+.16*(passives.damage||0));player.regen=c.regen;player.cooldown=Math.max(.5,1-.08*(passives.cooldown||0));player.growth=c.growth*(1+.15*(passives.growth||0));player.crit=c.crit;player.critDamage=c.critDamage;player.hp=Math.min(player.hp,player.maxHp)
+ player.speed=c.speed*(1+.04*u.speed+.12*(passives.speed||0))*curseMultiplier('speed');player.magnet=95*c.magnet*(1+.15*u.magnet+.35*(passives.magnet||0));player.maxHp=(c.hp+12*u.health+20*(passives.vitality||0))*curseMultiplier('maxHp');
+ player.damage=c.damage*(1+.06*u.damage+.16*(passives.damage||0));player.regen=c.regen;player.cooldown=Math.max(.5,1-.08*(passives.cooldown||0))*(weather.id==='turbulence'?.9:1);player.growth=c.growth*(1+.15*(passives.growth||0))*curseMultiplier('growth');player.crit=c.crit;player.critDamage=c.critDamage;player.hp=Math.min(player.hp,player.maxHp)
 }
 function refreshHud(){
  if(!player)return;
  refreshEventGoal();
+ const wh=$('weatherHud'),weatherLeft=Math.max(0,Math.ceil(weather.endsAt-time)),nextWeather=Math.max(0,Math.ceil(weather.nextAt-time));wh.textContent=weather.id?weatherMeta[weather.id].name+' · 剩余 '+weatherLeft+' 秒':nextWeather<=5?'即将来临：'+weatherMeta[weather.nextId].name+' · '+nextWeather+' 秒':'天气平静 · 下一场 '+weatherMeta[weather.nextId].name+' · '+nextWeather+' 秒';
  endlessHud.style.display=endless?'block':'none';
  if(endless)endlessHud.textContent='无尽 +'+fmtTime(endlessElapsed())+' · 强度 Lv.'+endlessFactors().level;
  $("hpFill").style.width=clamp(100*player.hp/player.maxHp,0,100)+"%";$("hpLabel").textContent=`生命 ${Math.ceil(player.hp)} / ${player.maxHp}`;
@@ -717,7 +840,7 @@ function hurtEnemy(e,amount,color="#8ffaff",noSplit=false,credit=true){
  if(e.hp<=0)killEnemy(e,noSplit)
 }
 function killEnemy(e,noSplit=false){
- if(e.dead)return;e.dead=true;if(!e.eventEntity)liveCount--;kills++;combo++;comboTimer=3.2;bestCombo=Math.max(bestCombo,combo);if(e.elite)runEliteKills++;if(e.boss)runBossKills++;if(e.elite||e.boss)hitStop(e.boss?65:50);collectCodex('enemy:'+e.type,...(e.elite?['enemy:elite']:[]));checkAchievements();
+ if(e.dead)return;e.dead=true;if(weather.id==='eclipse')runStats.eclipseKills++;if(e.type==='priest'){runStats.priestKills++;interruptPriest(e)}if(!e.eventEntity)liveCount--;kills++;combo++;comboTimer=3.2;bestCombo=Math.max(bestCombo,combo);if(e.elite)runEliteKills++;if(e.boss)runBossKills++;if(e.elite||e.boss)hitStop(e.boss?65:50);collectCodex('enemy:'+e.type,...(e.elite?['enemy:elite']:[]));checkAchievements();
  burst(e.x,e.y,e.boss?"#ff70ba":e.elite?"#ffda7b":e.color,e.boss?38:e.elite?22:5,e.boss?250:130);
  const milestone={100:["百杀觉醒","100 KILLS · 虚空正在回应"],300:["虚空猎手","300 KILLS · 群星为你闪耀"],500:["势不可挡","500 KILLS · 撕裂无尽黑暗"],1000:["千敌寂灭","1000 KILLS · 所到之处皆为星尘"]}[kills];
  if(milestone)showBanner(milestone[0],milestone[1],"#ffe08e",2.5);
@@ -726,7 +849,7 @@ function killEnemy(e,noSplit=false){
   bossRef=enemies.find(q=>q.boss&&!q.dead)||null;
   if(endless){
    endlessBossKills++;checkAchievements();
-   const round=e.endlessRound||0,reward=400+Math.min(1600,round*150);coins+=reward;player.hp=Math.min(player.maxHp,player.hp+player.maxHp*.5);
+   const round=e.endlessRound||0,reward=400+Math.min(1600,round*150);gainCoins(reward);player.hp=Math.min(player.maxHp,player.hp+player.maxHp*.5);
    dropGem(e.x,e.y,200+Math.min(400,round*40));
    if(chests.length>=limits.chests)chests.shift();chests.push({x:e.x,y:e.y,r:13,life:180});
    sound('chest');showBanner('泰坦陨落 · 无尽继续','金币 +'+reward+' · 回复 50% 生命 · 宝箱与经验','#ffe297',3,true);refreshHud();return
@@ -734,10 +857,12 @@ function killEnemy(e,noSplit=false){
   if(hitStopUntil>performance.now()){phase="victory";accumulator=0;stopJoy()}else offerVictory("虚空泰坦已被击败，通往星海的航路重新开启。");return
  }
  if(e.eventEntity){defeatMimic(e);return}
+ // 祭司召唤物保留击杀、连杀及图鉴统计，但不产生经验或任何掉落。
+ if(e.summoned)return;
  dropGem(e.x,e.y,e.elite?20:e.small?1:["heavy","ranged","splitter","charger"].includes(e.type)?5:1);
  if(e.elite){
   for(let i=0;i<3;i++)dropGem(e.x+rand(-18,18),e.y+rand(-18,18),20);
-  if(chests.length>=limits.chests)chests.shift();chests.push({x:e.x,y:e.y,r:13,life:120});showToast("精英已击败 · 拾取金色宝箱选择奖励",2.4);coins+=30
+  if(chests.length>=limits.chests)chests.shift();chests.push({x:e.x,y:e.y,r:13,life:120});showToast("精英已击败 · 拾取金色宝箱选择奖励",2.4);gainCoins(30)
  }
  if(e.type==="splitter"&&!e.small&&!noSplit&&pendingSplits.length<40)pendingSplits.push({x:e.x,y:e.y,a:rand(0,TAU)});
  if(!e.small&&pickups.length<limits.pickups){
@@ -747,7 +872,7 @@ function killEnemy(e,noSplit=false){
 }
 function damagePlayer(amount,source=null,contact=false){
  if(phase!=="playing"||player.invuln>0)return;
- amount*=(.75+.25*clamp((time-120)/180,0,1))*(contact ? .85+.15*openingEase() : 1);
+ amount*=(.75+.25*clamp((time-120)/180,0,1))*(contact ? .85+.15*openingEase() : 1)*(weather.id==='eclipse'&&contact ? .8 : 1);
  const taken=Math.min(player.hp,Math.max(0,amount));runStats.damageTaken+=taken;
  damageCue={angle:source&&Math.hypot(source.x-player.x,source.y-player.y)>.001?Math.atan2(source.y-player.y,source.x-player.x):null,life:.65};
  player.hp=Math.max(0,player.hp-amount);player.invuln=.5;if(settings.shake)shake=Math.max(shake,7);sound("hurt");burst(player.x,player.y,"#ff537d",12,140);floatText(player.x,player.y-28,"−"+Math.ceil(taken),"#ff879e");
@@ -759,13 +884,15 @@ function reserveSlot(){
  if(!victim)return false;victim.dead=true;liveCount--;return true
 }
 function spawnEnemy(type="normal",x=0,y=0,elite=false,small=false){
+ if(type==='priest'&&(elite||small||priestCount()>=priestRules.limit))return null;
  if(liveCount>=limits.enemies&&(!elite||!reserveSlot()))return null;
  const t=difficultyTime(),scale=1+t/300+Math.pow(t/750,2)*.75;
  const a=enemyDefs[type]||enemyDefs.normal;
  let hp=a[0]*scale,speed=a[1]+Math.min(type==="fast"?38:26,t*.03),r=a[2],color=a[3],dmg=a[4]*(1+t/2400);
  if(small){hp=11*scale;speed=142+Math.min(25,t*.02);r=7;color="#b3ff9c";dmg=5*(1+t/2400)}
- if(elite){hp*=10+t/250;speed*=1.1;r*=1.5;dmg*=1.5}
+ if(elite){hp*=10+t/250;speed*=1.1;r*=1.5;dmg*=1.5;hp*=curseMultiplier('eliteHp');dmg*=curseMultiplier('eliteDamage')}
  const e={id:++enemySerial,x,y,vx:0,vy:0,kx:0,ky:0,type,r,color,hp,maxHp:hp,speed,dmg,elite,small,dead:false,fire:rand(1.6,3),charge:rand(2.8,4.8),mode:0,modeTimer:0,bladeHit:-1,textAt:-1};
+ if(type==='priest'){e.healClock=rand(3,5);e.summonClock=rand(10,13);e.cast='';e.castLeft=0;e.castTotal=1;e.castCount=2;e.summonAngle=0;e.orbit=e.id%2?1:-1}
  applyEndlessScale(e);enemies.push(e);liveCount++;return e
 }
 function edgePoint(){
@@ -774,6 +901,7 @@ function edgePoint(){
 }
 function spawnAtEdge(type,elite=false){const p=edgePoint();return spawnEnemy(type,p.x,p.y,elite)}
 function randomEnemyType(){
+ if(time>=240&&priestCount()<priestRules.limit&&Math.random()<.045)return 'priest';
  let r=Math.random();
  if(time>=210){if(r<.14)return "bomber";r=(r-.14)/.86}
  if(time<25)return r<.8?"normal":"fast";
@@ -809,7 +937,7 @@ function updateEnemies(dt){
  for(let i=0;i<count;i++){
   const e=enemies[i];if(e.dead)continue;
   if(e.eventEntity&&!e.awake){if(dist2(e,player)<150*150)wakeMimic(e);else continue}
-  const oldX=e.x,oldY=e.y,motion=(time<(e.freezeUntil||0)?0:time<(e.slowUntil||0)?e.slowFactor:1)*(e.terrainType==="spring"?.85:1);
+  const oldX=e.x,oldY=e.y,motion=(time<(e.freezeUntil||0)?0:time<(e.slowUntil||0)?e.slowFactor:1)*(e.terrainType==="spring"?.85:1)*(weather.id==='stardust'?1.15:1);
   let dx=player.x-e.x,dy=player.y-e.y,d=Math.hypot(dx,dy)||1;
   if(d>far&&!e.boss&&!e.elite&&!e.eventEntity){e.dead=true;liveCount--;continue}
   if(!e.boss&&e.mode!==2&&(stepIndex+e.id)%2===0){
@@ -835,6 +963,8 @@ function updateEnemies(dt){
     for(let k=0;k<n;k++){const a=k*TAU/n+time;spawnEnemy(k%3===0?"splitter":k%3===1?"fast":"ranged",e.x+Math.cos(a)*110,e.y+Math.sin(a)*110)}
     wave(e.x,e.y,165,"#ff81c5",.65);burst(e.x,e.y,"#ff93cd",16,170)
    }
+  }else if(e.type==='priest'){
+   updatePriest(e,dt,dx,dy,d)
   }else if(e.type==="bomber"){
    if(e.fuse===undefined&&d<112+player.r)e.fuse=.85;
    if(e.fuse!==undefined){
@@ -856,7 +986,7 @@ function updateEnemies(dt){
    if(hd<h.r+e.r&&hd>8){const force=(h.evolved?340:220)*(1-.55*Math.min(1,hd/h.r))*(e.boss?.13:e.elite?.45:1),p=Math.min(hd-8,force*dt);e.x+=hx/hd*p;e.y+=hy/hd*p}
   }
   e.x+=e.kx*dt;e.y+=e.ky*dt;const drag=Math.exp(-9*dt);e.kx*=drag;e.ky*=drag;
-  e.x=oldX+(e.x-oldX)*motion;e.y=oldY+(e.y-oldY)*motion;
+  e.x=oldX+(e.x-oldX)*motion;e.y=oldY+(e.y-oldY)*motion;if(weather.id==='turbulence'&&weather.gustLeft>0&&!e.elite&&!e.boss&&!e.eventEntity){e.x+=weather.gustX*120*dt;e.y+=weather.gustY*120*dt}
   if(dist2(e,player)<(e.r+player.r-2)**2){damagePlayer(e.dmg*(e.mode===2?1.3:1),e,true);if(phase!=="playing")return}
  }
 }
@@ -1065,14 +1195,14 @@ function collectPickup(p){
  else{const amount=player.maxHp*.38+12;player.hp=Math.min(player.maxHp,player.hp+amount);floatText(player.x,player.y-32,"+"+Math.round(amount),m.color);showToast("医疗包 · 生命已恢复",1.6,m.color);sound("pickup")}
 }
 function updateLoot(dt){
- let picked=false;const magnet=player.magnet*(1+.012*(level-1));
+ let picked=false;const baseMagnet=player.magnet*(1+.012*(level-1)),magnet=baseMagnet*(weather.id==='stardust'?3.2:1);
  for(let i=gems.length-1;i>=0;i--){
   const g=gems[i];let dx=player.x-g.x,dy=player.y-g.y,d=Math.hypot(dx,dy);
-  if(world.magnetUntil>time||d<magnet)g.attracted=true;
-  if(d>1&&(g.attracted||d<magnet*1.75)){
-   const speed=g.attracted?650+player.magnet*1.4+d*.8:125,p=Math.min(d,speed*dt);g.x+=dx/d*p;g.y+=dy/d*p;d-=p
+  if(world.magnetUntil>time||d<baseMagnet)g.attracted=true;
+  if(d>1&&(g.attracted||(weather.id==='stardust'&&d<magnet)||d<magnet*1.75)){
+   const speed=g.attracted?(weather.id==='stardust'?105+d*.16:650+player.magnet*1.4+d*.8):125,p=Math.min(d,speed*dt);g.x+=dx/d*p;g.y+=dy/d*p;d-=p
   }
-  if(d<player.r+g.r+6){xp+=g.value*player.growth;gems.splice(i,1);picked=true}
+  if(d<player.r+g.r+6){xp+=g.value*player.growth*(weather.id==='eclipse'?1.25:1);gems.splice(i,1);picked=true}
  }
  if(picked)sound("pickup");
  for(let i=pickups.length-1;i>=0;i--){
@@ -1098,7 +1228,7 @@ function update(dt){
  if(endless)updateEndless();
  if(!endless&&time>=900){time=900;offerVictory("十五分钟已到，撤离信标启动。你从虚空怪潮中生还。");return}
  if(!eliteWarned&&time>=nextElite-3){eliteWarned=true;sound("warning");showBanner("精英信号接近","击败精英，拾取宝箱选择奖励","#ffd578",2)}
- if(time>=nextElite){const types=["normal","splitter","heavy","charger","bomber"],id=Math.floor(nextElite/150)-1;spawnAtEdge(types[id%types.length],true);nextElite+=150;eliteWarned=false}
+ if(time>=nextElite){const types=["normal","splitter","heavy","charger","bomber"],id=Math.floor(nextElite/150)-1;spawnAtEdge(types[id%types.length],true);nextElite+=150/curseMultiplier('eliteRate');eliteWarned=false}
  if(!endless&&!bossWarned&&time>=597){bossWarned=true;sound("warning");showBanner("深空警报","虚空泰坦即将抵达","#ff8fba",2.7,true)}
  if(!endless&&time>=600&&!bossSpawned)spawnBoss();
  if(time>=world.nextWave){
@@ -1107,11 +1237,11 @@ function update(dt){
   if(world.nextWave===300||Math.round(world.nextWave)%180===120)showBanner("怪潮来袭","保持移动 · 用范围火力撕开缺口","#ffb58a",2.2);
   world.nextWave+=28
  }
- const spawnTime=difficultyTime(),spawnEase=clamp(spawnTime/90,0,1);
- spawnAcc+=dt*(spawnTime<300?1.45+spawnTime/100:Math.min(18,6.2+(spawnTime-300)/48))*(.86+.14*(spawnEase*spawnEase*(3-2*spawnEase)))*endlessFactors().density;
+ updateWeather(dt);if(phase!=='playing')return;const spawnTime=difficultyTime(),spawnEase=clamp(spawnTime/90,0,1);
+ spawnAcc+=dt*(spawnTime<300?1.45+spawnTime/100:Math.min(18,6.2+(spawnTime-300)/48))*(.86+.14*(spawnEase*spawnEase*(3-2*spawnEase)))*endlessFactors().density*curseMultiplier('density');
  let spawned=0;while(spawnAcc>=1&&spawned++<8){spawnAcc-=1;spawnAtEdge(randomEnemyType())}
  let ix=(keys.KeyD||keys.ArrowRight?1:0)-(keys.KeyA||keys.ArrowLeft?1:0)+joy.x,iy=(keys.KeyS||keys.ArrowDown?1:0)-(keys.KeyW||keys.ArrowUp?1:0)+joy.y,m=Math.hypot(ix,iy);
- if(m>1){ix/=m;iy/=m}player.vx=ix*player.speed;player.vy=iy*player.speed;player.x+=player.vx*dt;player.y+=player.vy*dt;if(m>.1)player.aim=Math.atan2(iy,ix);
+ if(m>1){ix/=m;iy/=m}player.vx=ix*player.speed;player.vy=iy*player.speed;player.x+=player.vx*dt;player.y+=player.vy*dt;if(weather.id==='turbulence'&&weather.gustLeft>0){player.x+=weather.gustX*75*dt;player.y+=weather.gustY*75*dt}if(m>.1)player.aim=Math.atan2(iy,ix);
  player.invuln=Math.max(0,player.invuln-dt);player.hp=Math.min(player.maxHp,player.hp+dt*(player.regen+.18*(passives.vitality||0)));
  comboTimer=Math.max(0,comboTimer-dt);if(comboTimer<=0)combo=0;
  updateMapEvents(dt);if(phase!=="playing")return;
@@ -1190,7 +1320,7 @@ function applyChoice(o){
  }else if(o.kind==="passive"){
   const old=passives[o.id]||0;passives[o.id]=Math.min(5,old+1);stats();if(o.id==="vitality"&&old<5)player.hp=Math.min(player.maxHp,player.hp+20)
  }else if(o.kind==="heal")player.hp=Math.min(player.maxHp,player.hp+player.maxHp*(o.ratio||.35));
- else if(o.kind==="coins"){coins+=o.amount||120;player.hp=Math.min(player.maxHp,player.hp+player.maxHp*(o.ratio||0))}
+ else if(o.kind==="coins"){gainCoins(o.amount||120);player.hp=Math.min(player.maxHp,player.hp+player.maxHp*(o.ratio||0))}
  else if(o.kind==="randomUpgrade")applyChoice(o.reward);
  else if(o.kind==="purge")screenBlast(!!o.clear);
  collectCodex(...Object.keys(weapons).map(id=>'weapon:'+id),...Object.keys(evolutions).filter(id=>evolutions[id]).map(id=>'evolution:'+id));loadoutDirty=true;checkAchievements()
@@ -1376,6 +1506,8 @@ function drawEnemies(){
   ctx.save();ctx.translate(x,y);ctx.fillStyle=e.color;ctx.strokeStyle=e.elite?"#ffdf85":e.boss?"#ffd2e9":e.small?"#e0ffce":"#ffffffaa";ctx.lineWidth=e.boss?2.6:e.elite?2.3:1.2;
   if(e.boss){
    ctx.rotate(time*.2);polygon(e.r*1.13,16,0,e.r*.86);ctx.fill();ctx.stroke();ctx.rotate(-time*.2);ctx.fillStyle="#651535";ctx.beginPath();ctx.arc(0,0,e.r*.7,0,TAU);ctx.fill();ctx.strokeStyle="#ffadd8";ctx.lineWidth=2;ctx.beginPath();ctx.arc(0,0,e.r*.55,time,TAU*.8+time);ctx.stroke();ctx.fillStyle="#fff1f8";ctx.beginPath();ctx.arc(-15,-5,5,0,TAU);ctx.arc(15,-5,5,0,TAU);ctx.fill();ctx.fillRect(-10,15,20,3)
+  }else if(e.type==='priest'){
+   drawPriest(e)
   }else if(e.type==="fast"){
    ctx.rotate(Math.atan2(player.y-e.y,player.x-e.x));polygon(e.r*1.15,3);ctx.fill();ctx.stroke();ctx.fillStyle="#5a2d24";ctx.beginPath();ctx.arc(1,0,2.5,0,TAU);ctx.fill()
   }else if(e.type==="heavy"){
@@ -1407,7 +1539,7 @@ function drawEnemies(){
    const frozen=time<(e.freezeUntil||0),top=y-e.r-12;ctx.save();ctx.strokeStyle=frozen?"#e4fcff":"#8ce8ff";ctx.lineWidth=frozen?2.5:1.2;ctx.globalAlpha=.8;ctx.beginPath();ctx.arc(x,y,e.r+3,0,TAU);ctx.stroke();ctx.globalAlpha=frozen?.22:.1;ctx.fillStyle="#85e7ff";ctx.fill();
    ctx.globalAlpha=.95;ctx.beginPath();ctx.moveTo(x,top-6);ctx.lineTo(x+4,top);ctx.lineTo(x,top+6);ctx.lineTo(x-4,top);ctx.closePath();ctx.fill();ctx.restore()
   }
-  if(e.elite||e.boss||e.type==="heavy"){
+  if(e.elite||e.boss||e.type==="heavy"||e.type==='priest'){
    const bw=e.boss?92:e.elite?55:36,by=y-e.r-13;ctx.fillStyle="#160e23";ctx.fillRect(x-bw/2,by,bw,4);ctx.fillStyle=e.boss?"#ff6aac":e.elite?"#ffda78":"#b48aff";ctx.fillRect(x-bw/2,by,bw*clamp(e.hp/e.maxHp,0,1),4)
   }
  }
@@ -1479,15 +1611,21 @@ function drawPlayer(clock){
 function drawIndicators(){
  ctx.save();ctx.textAlign='center';ctx.textBaseline='middle';ctx.font='10px system-ui';
  for(const list of [enemies,chests])for(const e of list){
-  const chest=list===chests;if(!chest&&(e.dead||(!e.boss&&!e.elite)))continue;const x=sx(e.x),y=sy(e.y);if(visible(x,y,-20))continue;
-  const dx=e.x-player.x,dy=e.y-player.y,a=Math.atan2(dy,dx),mx=Math.max(12,W/2-28),my=Math.max(12,H/2-(dy<0?110:68)),factor=Math.min(mx/Math.max(.001,Math.abs(dx)),my/Math.max(.001,Math.abs(dy))),px=W/2+dx*factor,py=H/2+dy*factor,color=chest?'#ffe58e':e.boss?'#ff7fbd':'#ffbd74';
-  ctx.save();ctx.translate(px,py);ctx.rotate(a);ctx.fillStyle=color;ctx.beginPath();ctx.moveTo(10,0);ctx.lineTo(-6,-6);ctx.lineTo(-6,6);ctx.closePath();ctx.fill();ctx.restore();ctx.fillStyle=color;ctx.fillText(chest?'宝箱':e.boss?'泰坦':'精英',px,py+20)
+  const chest=list===chests;if(!chest&&(e.dead||(!e.boss&&!e.elite&&e.type!=='priest')))continue;const x=sx(e.x),y=sy(e.y);if(visible(x,y,-20))continue;
+  const dx=e.x-player.x,dy=e.y-player.y,a=Math.atan2(dy,dx),mx=Math.max(12,W/2-28),my=Math.max(12,H/2-(dy<0?110:68)),factor=Math.min(mx/Math.max(.001,Math.abs(dx)),my/Math.max(.001,Math.abs(dy))),px=W/2+dx*factor,py=H/2+dy*factor,color=chest?'#ffe58e':e.boss?'#ff7fbd':e.type==='priest'?e.color:'#ffbd74';
+  ctx.save();ctx.translate(px,py);ctx.rotate(a);ctx.fillStyle=color;ctx.beginPath();ctx.moveTo(10,0);ctx.lineTo(-6,-6);ctx.lineTo(-6,6);ctx.closePath();ctx.fill();ctx.restore();ctx.fillStyle=color;ctx.fillText(chest?'宝箱':e.boss?'泰坦':e.type==='priest'?'祭司':'精英',px,py+20)
  }
  ctx.restore()
 }
+function drawWeatherAtmosphere(clock){
+ const id=weather.id;if(!id)return;
+ if(settings.particles&&id==='stardust'){ctx.save();ctx.globalAlpha=.48;ctx.strokeStyle='#c8f7ff';ctx.lineWidth=1;const n=Math.min(90,limits.particles);for(let i=0;i<n;i++){const x=hash(i,71)*W,y=(hash(i,29)*H+clock*92)%H;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x-5,y+9);ctx.stroke()}ctx.restore()}
+ if(settings.particles&&id==='turbulence'){ctx.save();ctx.globalAlpha=.22;ctx.strokeStyle='#9effd5';ctx.lineWidth=1;const a=Math.atan2(weather.gustY||-.5,weather.gustX||1),n=Math.min(16,limits.particles);for(let i=0;i<n;i++){const x=hash(i,211)*W,y=hash(i,307)*H,len=35+hash(i,401)*65;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+Math.cos(a)*len,y+Math.sin(a)*len);ctx.stroke()}ctx.restore()}
+ if(id==='eclipse'){const g=ctx.createRadialGradient(W*.5,H*.48,Math.min(W,H)*.15,W*.5,H*.5,Math.max(W,H)*.72);g.addColorStop(0,'#02030a00');g.addColorStop(.58,'#02030a26');g.addColorStop(1,'#01020ae0');ctx.fillStyle=g;ctx.fillRect(0,0,W,H)}
+}
 function draw(clock){
  drawBackground();if(!player)return;ctx.save();if(settings.shake&&shake>0)ctx.translate(rand(-shake,shake),rand(-shake,shake));
- drawTerrain(clock);drawHoles();drawGround(clock);drawMapEvent(clock);drawEnemies();drawProjectiles();drawBeams();drawBlades();drawParticles();drawPlayer(clock);drawIndicators();drawMapEventIndicator();ctx.restore();
+ drawTerrain(clock);drawHoles();drawGround(clock);drawMapEvent(clock);drawEnemies();drawProjectiles();drawBeams();drawBlades();drawParticles();drawPlayer(clock);drawIndicators();drawMapEventIndicator();ctx.restore();drawWeatherAtmosphere(clock);
  if(world.flash>0){ctx.fillStyle="#ffe7c7";ctx.globalAlpha=world.flash*.7;ctx.fillRect(0,0,W,H);ctx.globalAlpha=1}
  const low=clamp((.32-player.hp/player.maxHp)/.32,0,1);$("danger").style.opacity=String(low*(.65+.2*Math.sin(clock*6)));drawDamageCue()
 }
@@ -1516,8 +1654,8 @@ function frame(now){
 }
 window.__void={state:()=>{
  const details={};for(const [id,m] of Object.entries(weaponMeta))details[id]={level:weapons[id]||0,evolved:!!evolutions[id],name:evolutions[id]?m.evo:m.name,requires:m.req,evolutionReady:weapons[id]===5&&!evolutions[id]&&(passives[m.req]||0)>0};
- const types={normal:0,fast:0,heavy:0,ranged:0,splitter:0,charger:0,bomber:0,boss:0};for(const e of enemies)if(!e.dead)types[e.type]=(types[e.type]||0)+1;
- return {version:11,codex:codexProgress(),endless,endlessTime:endlessElapsed(),endlessLevel:endlessFactors().level,endlessKills:endless?Math.max(0,kills-endlessStartKills):0,endlessBossKills,endlessBossRound,nextEndlessBossIn:endless?Math.max(0,nextEndlessBoss-endlessElapsed()):null,bestEndlessTime:profile.bestEndless,endlessBaseTime:endless?difficultyTime():null,endlessScaling:endlessFactors(),endlessBosses:enemies.filter(e=>e.endlessRound&&!e.dead).map(e=>({round:e.endlessRound,hp:e.hp,maxHp:e.maxHp,damage:e.dmg})),victoryOffered,achievementsTotal:achievementDefs.length,stats:{...runStats,eliteKills:runEliteKills,bossKills:runBossKills},events:mapEventState(),characterStats:player?{speed:player.speed,damage:player.damage,regen:player.regen,magnet:player.magnet,growth:player.growth,crit:player.crit,critDamage:player.critDamage}:null,terrain:player?terrainAt(player.x,player.y):null,achievements:{...profile.achievements},character:player?runCharacter:selectedCharacter,startWeapon:player?runStartWeapon:selectedStartWeapon,shards:profile.shards,settings:{...settings},upgrades:{...profile.upgrades},runAchievements:[...runAchievements],runShards,time,level,kills,hp:player?player.hp:0,maxHp:player?player.maxHp:0,enemies:liveCount,weapons:{...weapons},passives:{...passives},evolutions:Object.fromEntries(Object.keys(weaponMeta).map(id=>[id,!!evolutions[id]])),weaponDetails:details,phase,muted,timescale,xp,xpNeed,coins,combo,bestCombo,comboRemaining:comboTimer,invulnerable:!!player&&player.invuln>0,invulnRemaining:player?player.invuln:0,position:player?{x:player.x,y:player.y}:null,nextElite,bossSpawned,boss:bossRef&&!bossRef.dead?{hp:bossRef.hp,maxHp:bossRef.maxHp,enraged:bossRef.hp<bossRef.maxHp*.5,mode:bossRef.mode}:null,enemyTypes:types,gems:gems.length,groundXP:gems.reduce((sum,g)=>sum+g.value,0),pickups:pickups.map(p=>({kind:p.kind,x:p.x,y:p.y})),chests:chests.length,shots:shots.length,enemyBullets:ebullets.length,particles:particles.length,blackholes:holes.length,choices:choiceList.map(o=>({kind:o.kind,id:o.id||null,title:o.title})),limits:{...limits}}
+ const types={normal:0,fast:0,heavy:0,ranged:0,splitter:0,charger:0,bomber:0,priest:0,boss:0};for(const e of enemies)if(!e.dead)types[e.type]=(types[e.type]||0)+1;
+ return {version:14,weather:{id:weather.id,remaining:weather.id?Math.max(0,weather.endsAt-time):0,nextIn:Math.max(0,weather.nextAt-time),nextId:weather.nextId,events:weather.events,history:[...weather.history],counts:{...weather.counts}},curses:curseInfo(player?runCurses:selectedCurses),priestKills:runStats.priestKills,priestSummonsAlive:priestSummonCount(),priestRules:{...priestRules},priests:enemies.filter(e=>!e.dead&&e.type==='priest').map(e=>({id:e.id,x:e.x,y:e.y,hp:e.hp,maxHp:e.maxHp,speed:e.speed,damage:e.dmg,distance:player?Math.sqrt(dist2(e,player)):null,casting:e.cast||null,castRemaining:e.castLeft,healIn:Math.max(0,e.healClock),summonIn:Math.max(0,e.summonClock)})),codex:codexProgress(),endless,endlessTime:endlessElapsed(),endlessLevel:endlessFactors().level,endlessKills:endless?Math.max(0,kills-endlessStartKills):0,endlessBossKills,endlessBossRound,nextEndlessBossIn:endless?Math.max(0,nextEndlessBoss-endlessElapsed()):null,bestEndlessTime:profile.bestEndless,endlessBaseTime:endless?difficultyTime():null,endlessScaling:endlessFactors(),endlessBosses:enemies.filter(e=>e.endlessRound&&!e.dead).map(e=>({round:e.endlessRound,hp:e.hp,maxHp:e.maxHp,damage:e.dmg})),victoryOffered,achievementsTotal:achievementDefs.length,stats:{...runStats,eliteKills:runEliteKills,bossKills:runBossKills},events:mapEventState(),characterStats:player?{speed:player.speed,damage:player.damage,regen:player.regen,magnet:player.magnet,growth:player.growth,crit:player.crit,critDamage:player.critDamage}:null,terrain:player?terrainAt(player.x,player.y):null,achievements:{...profile.achievements},character:player?runCharacter:selectedCharacter,startWeapon:player?runStartWeapon:selectedStartWeapon,shards:profile.shards,settings:{...settings},upgrades:{...profile.upgrades},runAchievements:[...runAchievements],runShards,time,level,kills,hp:player?player.hp:0,maxHp:player?player.maxHp:0,enemies:liveCount,weapons:{...weapons},passives:{...passives},evolutions:Object.fromEntries(Object.keys(weaponMeta).map(id=>[id,!!evolutions[id]])),weaponDetails:details,phase,muted,timescale,xp,xpNeed,coins,combo,bestCombo,comboRemaining:comboTimer,invulnerable:!!player&&player.invuln>0,invulnRemaining:player?player.invuln:0,position:player?{x:player.x,y:player.y}:null,nextElite,bossSpawned,boss:bossRef&&!bossRef.dead?{hp:bossRef.hp,maxHp:bossRef.maxHp,enraged:bossRef.hp<bossRef.maxHp*.5,mode:bossRef.mode}:null,enemyTypes:types,gems:gems.length,groundXP:gems.reduce((sum,g)=>sum+g.value,0),pickups:pickups.map(p=>({kind:p.kind,x:p.x,y:p.y})),chests:chests.length,shots:shots.length,enemyBullets:ebullets.length,particles:particles.length,blackholes:holes.length,choices:choiceList.map(o=>({kind:o.kind,id:o.id||null,title:o.title})),limits:{...limits}}
 }};
 renderTitle();applySettings();requestAnimationFrame(frame);if(params.get("autostart")==="1"||params.get("endless")==="1"){initGame()}
 })();
